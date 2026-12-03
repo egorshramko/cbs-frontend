@@ -1,6 +1,7 @@
 'use client'
 
 import { Box, Button, Typography } from "@mui/material";
+import { DateUtils } from "../lib/utils/DateUtils";
 
 export default function CalendarElement({
   isSelected, date, onClick
@@ -17,12 +18,6 @@ export default function CalendarElement({
     fontWeight: 600,
     fontSize: "14px"
   }
-
-  const todayDate: Date = new Date();
-  const isToday: boolean = todayDate.getFullYear() === date.getFullYear() &&
-    todayDate.getMonth() === date.getMonth() && 
-    todayDate.getDate() === date.getDate();
-  const weekDays: string[] = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 
   function handleButtonClick() {
     onClick(date);
@@ -43,7 +38,7 @@ export default function CalendarElement({
         display: "block"
       }}>
         <Typography sx={textSx}>
-          { (isToday) ? "Сегодня" : weekDays[date.getDay()] }
+          { DateUtils.getTodayOrWeekDay(date, false) }
         </Typography>
         <Typography sx={textSx}>
           { date.toLocaleDateString('ru-RU', {
