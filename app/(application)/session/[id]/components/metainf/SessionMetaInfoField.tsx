@@ -1,9 +1,11 @@
 import { Box, Typography } from "@mui/material";
 
-export default function SessionTimeInfo({
-  dateTime
+export default function SessionMetaInfoField({
+  header,
+  value
 } : {
-  dateTime: Date
+  header: string,
+  value: string
 }) {
 
   return (
@@ -14,17 +16,14 @@ export default function SessionTimeInfo({
       alignItems: "flex-start"
     }}>
       <Typography variant="body2">
-        Время
+        { header }
       </Typography>
       <Typography 
         sx={{
           fontWeight: 500
         }}
         variant="body1">
-        { dateTime.toLocaleTimeString("ru-RU", {
-          hour: "2-digit",
-          minute: "2-digit"
-        }) }
+        { value }
       </Typography>
     </Box>
   );
