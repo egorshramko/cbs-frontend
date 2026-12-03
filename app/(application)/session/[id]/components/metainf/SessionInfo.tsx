@@ -1,6 +1,6 @@
 import { Box, Divider } from "@mui/material";
 import SessionInfoData from "../../lib/SessionInfoData";
-import SessionInfoField from "./SessionInfoField";
+import SessionInfoFieldWrapper from "./SessionInfoFieldWrapper";
 import { DateUtils } from "@/app/(application)/lib/utils/DateUtils";
 
 export default function SessionInfo({
@@ -28,19 +28,19 @@ export default function SessionInfo({
         justifyContent: "space-between"
       }}
     >
-      <SessionInfoField 
+      <SessionInfoFieldWrapper 
         header = { "Кинотеатр" }
         value = { sessionInfo.cinema } />
       <Divider orientation="vertical" flexItem />
-      <SessionInfoField 
+      <SessionInfoFieldWrapper 
         header = { "Зал" }
         value = { sessionInfo.hall } />
       <Divider orientation="vertical" flexItem />
-      <SessionInfoField
+      <SessionInfoFieldWrapper
         header = { "Дата" }
         value = { getDateString(sessionInfo.datetime) } />
       <Divider orientation="vertical" flexItem />
-      <SessionInfoField
+      <SessionInfoFieldWrapper
         header = { "Время" }
         value = { sessionInfo.datetime.toLocaleTimeString("ru-RU", {
           hour: "2-digit",
