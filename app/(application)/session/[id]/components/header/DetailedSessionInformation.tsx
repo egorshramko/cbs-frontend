@@ -1,6 +1,6 @@
 import MovieTextInformation from "@/app/(application)/movie/[id]/components/MovieTextInformation";
 import Box from "@mui/material/Box";
-import SessionInfo from "./metainf/SessionInfo";
+import SessionInfo from "../metainf/SessionInfo";
 import { Divider } from "@mui/material";
 
 export default function DetailedSessionInformation() {
