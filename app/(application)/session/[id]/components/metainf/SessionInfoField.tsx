@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 
-export default function SessionMetaInfoField({
+export default function SessionInfoField({
   header,
   value
 } : {
