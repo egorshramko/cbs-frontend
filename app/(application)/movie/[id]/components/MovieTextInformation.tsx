@@ -2,21 +2,66 @@ import { Box, Typography } from "@mui/material";
 import AdditionalMovieInformationMarker from "./AdditionalMovieInformationMarker";
 import Movie from "../lib/Movie";
 import { genres } from "@/app/(application)/movies/lib/genres";
+import { MovieUtils } from "@/app/(application)/lib/utils/MovieUtils";
 
-export default function MovieTextInformation({
-  movie
+function MovieExternalInformation({
+  movie,
+  singleLineInformation
 } : {
-  movie: Movie
+  movie: Movie,
+  singleLineInformation?: boolean
 }) {
 
-
-  function getMovieGenres() {
-    let genresString = movie.genre.join(", ");
-    while (genresString.length >= 20) {
-      genresString = genresString.substring(0, genresString.lastIndexOf(","));
-    }
-    return genresString;
+  if (!!singleLineInformation) {
+    return (
+      <Box>
+        <Typography
+          sx={{
+            fontWeight: 400,
+            fontSize: "14px",
+            paddingY: "2px",
+            opacity: "70%"
+          }}
+        >
+          {MovieUtils.getMovieGenres(movie)} &bull; {movie.duration?.hours + " ч " + movie.duration?.minutes + " мин"} &bull; {movie.country} &bull; {movie.releaseDate.getFullYear()} &bull; {movie.ageLimit + "+"}
+        </Typography>
+      </Box>
+    );
   }
+  else {
+    return (
+      <Box>
+        <Typography
+          sx={{
+            fontWeight: 400,
+            fontSize: "14px",
+            paddingY: "2px",
+            opacity: "70%"
+          }}
+        >
+          { MovieUtils.getMovieGenres(movie) } &bull; {movie.duration?.hours + " ч " + movie.duration?.minutes + " мин"}
+        </Typography>
+        <Typography sx={{
+          fontWeight: 400,
+          fontSize: "14px",
+          paddingY: "2px",
+          opacity: "70%"
+        }}>
+          {movie.country} &bull; {movie.releaseDate.getFullYear()}
+        </Typography>
+      </Box>
+    );
+  }
+
+}
+
+export default function MovieTextInformation({
+  movie,
+  singleLineInformation
+} : {
+  movie: Movie,
+  singleLineInformation?: boolean
+}) {
 
   return (
     <Box>
@@ -27,24 +72,7 @@ export default function MovieTextInformation({
       }} variant="h5">
         { movie.name }
       </Typography>
-      <Typography
-        sx={{
-          fontWeight: 400,
-          fontSize: "14px",
-          paddingY: "2px",
-          opacity: "70%"
-        }}
-      >
-        { getMovieGenres() } &bull; { movie.duration?.hours + " ч " + movie.duration?.minutes + " мин" }
-      </Typography>
-      <Typography sx={{
-        fontWeight: 400, 
-        fontSize: "14px",
-        paddingY: "2px",
-        opacity: "70%"
-      }}>
-        {movie.country} &bull; { movie.releaseDate.getFullYear() }
-      </Typography>
+      <MovieExternalInformation movie={ movie } singleLineInformation={ singleLineInformation } />
       <Box sx={{
         display: "flex",
         gap: "10px"
