@@ -49,6 +49,14 @@ function MovieExternalInformation({
         }}>
           {movie.country} &bull; {movie.releaseDate.getFullYear()}
         </Typography>
+        <Box sx={{
+          display: "flex",
+          gap: "10px"
+        }}>
+
+          <AdditionalMovieInformationMarker text={movie.ageLimit + "+"} />
+
+        </Box>
       </Box>
     );
   }
@@ -73,14 +81,6 @@ export default function MovieTextInformation({
         { movie.name }
       </Typography>
       <MovieExternalInformation movie={ movie } singleLineInformation={ singleLineInformation } />
-      <Box sx={{
-        display: "flex",
-        gap: "10px"
-      }}>
-
-        <AdditionalMovieInformationMarker text={ movie.ageLimit + "+" } />
-
-      </Box>
     </Box>
   );
 }
