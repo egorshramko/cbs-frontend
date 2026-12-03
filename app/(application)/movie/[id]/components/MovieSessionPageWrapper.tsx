@@ -11,6 +11,7 @@ import LoadingSpinner from "@/app/(application)/components/LoadingSpinner";
 import Cinema from "../lib/Cinema";
 import { getISOStringForCurrentTimezone } from "../lib/utils";
 import { CinemaData } from "@/app/(application)/movies/lib/CinemaData";
+import BackButton from "@/app/(application)/components/BackButton";
 
 export default function MovieSessionPageWrapper({
   id
@@ -119,24 +120,7 @@ export default function MovieSessionPageWrapper({
     <Container sx={{
       marginTop: "24px"
     }} maxWidth="xl">
-      <Button sx={{
-        paddingLeft: 0
-      }}
-        variant="text"
-        href="/movies">
-        <Box sx={{
-          display: "flex",
-          gap: "10px"
-        }}>
-          <ArrowBackOutlinedIcon />
-          <Typography sx={{
-            fontWeight: 400,
-            fontSize: "14px"
-          }}>
-            Назад к афише
-          </Typography>
-        </Box>
-      </Button>
+      <BackButton href={ "/movies" } text={ "Назад к афише" } />
       <Typography
         sx={{
           fontSize: "32px",
