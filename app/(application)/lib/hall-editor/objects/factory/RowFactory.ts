@@ -4,6 +4,7 @@ import { HallObject } from "../HallObject";
 import { HallObjectFactory } from "./HallObjectFactory";
 import { Seat } from "../Seat";
 import { RowNumerationDirectionData } from "../../events/data/RowNumerationDirection";
+import RowLabel from "../RowLabel";
 
 //Фабрика рядов
 //Особенность этой фабрики в том, что она создает массив сидений (Seat[])
@@ -32,7 +33,11 @@ export default class RowFactory implements HallObjectFactory {
     private _createStraightRow(point: Point): HallObject[] {
         const seats: HallObject[] = [];
         const leftSeatPoint = this._getLeftSeatPoint(point);
+        const rightSeatPoint = this._getRightSeatPoint(point);
 
+        const rowLabels = this._getRowLabels(leftSeatPoint, rightSeatPoint);
+        seats.push(...rowLabels);
+        
         for (let i = 0; i < this._rowConfig.placesCount; i++) {
             const seatPoint = new Point(
                 leftSeatPoint.x + i * (this._getSeatDiameter() + this._getSeatGap()),
@@ -58,6 +63,9 @@ export default class RowFactory implements HallObjectFactory {
         const seats: HallObject[] = [];
         const leftSeatPoint = this._getLeftSeatPoint(point);
         const rightSeatPoint = this._getRightSeatPoint(point);
+
+        const rowLabels = this._getRowLabels(leftSeatPoint, rightSeatPoint);
+        seats.push(...rowLabels);
 
         const straightLineHalf = this._getStraightSeatLineLength() / 2;
 
@@ -116,6 +124,21 @@ export default class RowFactory implements HallObjectFactory {
 
         return seats;
         
+    }
+
+    //Получение меток ряда
+    private _getRowLabels(leftSeatPoint: Point, rightSeatPoint: Point): HallObject[] {
+
+        const leftRowLabelX = leftSeatPoint.x - this._getSeatGap() - 20;
+        const rightRowLabelX = rightSeatPoint.x + this._getSeatGap() + 20;
+
+        const leftRowLabelPoint = new Point(leftRowLabelX, leftSeatPoint.y);
+        const rightRowLabelPoint = new Point(rightRowLabelX, rightSeatPoint.y);
+
+        const leftRowLabel = new RowLabel(leftRowLabelPoint, {_rowNumber: this._rowConfig.rowNumber});
+        const rightRowLabel = new RowLabel(rightRowLabelPoint, {_rowNumber: this._rowConfig.rowNumber});
+
+        return [leftRowLabel, rightRowLabel];
     }
 
     private _getRotationAngle(poleX: number, seatPointX: number): number {
