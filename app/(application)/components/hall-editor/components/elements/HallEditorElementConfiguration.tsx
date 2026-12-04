@@ -5,6 +5,7 @@ import { useState } from "react";
 import RowConfigData from "@/app/(application)/lib/hall-editor/events/data/RowConfigData";
 import ElementsLibraryUtils from "@/app/(application)/lib/hall-editor/model/util/ElementsLibraryUtils";
 import { EditorEvent } from "@/app/(application)/lib/hall-editor/events/EditorEvent";
+import RowLabelConfiguration from "./config/RowLabelConfiguration";
 
 export default function HallEditorElementConfiguration({
   selectedElement,
@@ -26,6 +27,14 @@ export default function HallEditorElementConfiguration({
     return (
       <RowConfiguration 
         rowConfiguration={ rowConfiguration } 
+        onChangeConfiguration={ handleChangeRowConfiguration }
+        />
+    );
+  }
+  if (selectedElement === ObjectType.ROW_LABEL) {
+    return (
+      <RowLabelConfiguration
+        rowLabelConfiguration={ rowConfiguration } 
         onChangeConfiguration={ handleChangeRowConfiguration }
         />
     );

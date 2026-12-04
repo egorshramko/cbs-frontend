@@ -44,7 +44,7 @@ export default function RowConfiguration({
 
   function handleChangeRowNumber(value: number | null) {
     const config = {...rowConfiguration};
-    config.rowNumber = !!value ? value : undefined;
+    config.rowNumber = value !== null ? value : undefined;
     onChangeConfiguration(config);
   }
 

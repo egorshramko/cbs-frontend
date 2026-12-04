@@ -66,6 +66,9 @@ export default function HallEditorElementsLibrary({
         <ToggleButton value="row" aria-label="row">
           Ряд
         </ToggleButton>
+        <ToggleButton value="row-label" aria-label="row-label">
+          Метка ряда
+        </ToggleButton>
       </ToggleButtonGroup>
       <Box sx={{
         display: "flex",
