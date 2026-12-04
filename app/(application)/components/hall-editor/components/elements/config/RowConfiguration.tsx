@@ -9,24 +9,36 @@ import { ChangeEvent, useState } from "react";
 function RoundingRadius({
   show,
   value,
-  onValueChange
+  step,
+  onValueChange,
+  onStepChange
 } : {
   show: boolean,
   value?: number | null,
-  onValueChange?: (value: number | null) => void
+  step?: number | null,
+  onValueChange?: (value: number | null) => void,
+  onStepChange?: (value: number | null) => void
 }) {
   if (show) {
     return (
       <Box sx={{
         display: "flex",
         flexDirection: "column",
-        alignItems: "stretch"
+        alignItems: "stretch",
+        gap: "10px"
       }}>
         <NumberField
           label="Радиус скругления"
           size="small" 
           value={ value }
+          step={ step !== null ? step : 1 }
           onValueChange={ onValueChange } />
+        <NumberField
+          label="Шаг радиуса скругления"
+          size="small"
+          value={ step }
+          onValueChange={ onStepChange }
+          />
       </Box>
     );
   }
@@ -41,6 +53,7 @@ export default function RowConfiguration({
 }) {
 
   const [showRoundingRadius, setShowRoundingRadius] = useState(false);
+  const [roundingRadiusStep, setRoundingRadiusStep] = useState(1);
 
   function handleChangeRowNumber(value: number | null) {
     const config = {...rowConfiguration};
@@ -70,6 +83,12 @@ export default function RowConfiguration({
     const config = {...rowConfiguration};
     config.roundingRadius = !!value ? value : 100;
     onChangeConfiguration(config);
+  }
+
+  function handleChangeRoundingRadiusStep(value: number | null) {
+    if (value !== null) {
+      setRoundingRadiusStep(value);
+    }
   }
 
   function handleChangeNumberingDirection(event: SelectChangeEvent) {
@@ -117,7 +136,9 @@ export default function RowConfiguration({
       <RoundingRadius 
         show={ showRoundingRadius } 
         value={ rowConfiguration.roundingRadius }
-        onValueChange={ handleChangeRoundingRadius } />
+        step={ roundingRadiusStep }
+        onValueChange={ handleChangeRoundingRadius } 
+        onStepChange={ handleChangeRoundingRadiusStep } />
       <Box sx={{
         display: "flex",
         flexDirection: "column",
