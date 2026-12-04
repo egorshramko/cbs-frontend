@@ -70,20 +70,6 @@ export default function HallEditorElementsLibrary({
           Метка ряда
         </ToggleButton>
       </ToggleButtonGroup>
-      <Box sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "stretch"
-      }}>
-        <NumberField 
-          label="Количество элементов" 
-          min={ 1 } 
-          max={ 400 } 
-          defaultValue={ 1 } 
-          size="small" 
-          helperText="Значение должно быть от 1 до 400" 
-          onValueChange={ handleChangeElementsCount } />
-      </Box>
       <HallEditorElementConfiguration 
         selectedElement={ selectedElement as ObjectType } 
         controller={ controller }

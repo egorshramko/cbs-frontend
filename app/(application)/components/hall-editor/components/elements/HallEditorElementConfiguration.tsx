@@ -6,6 +6,8 @@ import RowConfigData from "@/app/(application)/lib/hall-editor/events/data/RowCo
 import ElementsLibraryUtils from "@/app/(application)/lib/hall-editor/model/util/ElementsLibraryUtils";
 import { EditorEvent } from "@/app/(application)/lib/hall-editor/events/EditorEvent";
 import RowLabelConfiguration from "./config/RowLabelConfiguration";
+import SeatConfiguration from "./config/SeatConfiguration";
+import SeatConfigData from "@/app/(application)/lib/hall-editor/events/data/SeatConfigData";
 
 export default function HallEditorElementConfiguration({
   selectedElement,
@@ -18,11 +20,26 @@ export default function HallEditorElementConfiguration({
   const [rowConfiguration, setRowConfiguration] = useState<RowConfigData>(
     ElementsLibraryUtils.getDefaultRowConfig());
 
+  const [seatConfiguration, setSeatConfiguration] = useState<SeatConfigData>(
+    ElementsLibraryUtils.getDefaultSeatConfig());
+
   function handleChangeRowConfiguration(config: RowConfigData) {
     setRowConfiguration(config);
     controller?.handleEvent(EditorEvent.CHANGE_CONFIG, config);
   }
 
+  function handleChangeSeatConfiguration(config: SeatConfigData) {
+    setSeatConfiguration(config);
+    controller?.handleEvent(EditorEvent.CHANGE_CONFIG, config);
+  }
+
+  if (selectedElement === ObjectType.SEAT) {
+    return (
+      <SeatConfiguration
+        seatConfiguration={ seatConfiguration }
+        onChangeSeatConfiguration={ handleChangeSeatConfiguration } />
+    );
+  }
   if (selectedElement === ObjectType.ROW) {
     return (
       <RowConfiguration 

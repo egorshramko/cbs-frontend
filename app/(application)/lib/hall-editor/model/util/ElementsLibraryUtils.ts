@@ -1,5 +1,6 @@
 import RowConfigData from "../../events/data/RowConfigData";
 import { RowNumerationDirectionData } from "../../events/data/RowNumerationDirection";
+import SeatConfigData from "../../events/data/SeatConfigData";
 
 export default class ElementsLibraryUtils {
 
@@ -9,6 +10,12 @@ export default class ElementsLibraryUtils {
             rounded: false,
             numerationDirection: RowNumerationDirectionData.LEFT_TO_RIGHT
         };
+    }
+
+    public static getDefaultSeatConfig(): SeatConfigData {
+        return {
+            seatsCount: 1
+        }
     }
     
 }
