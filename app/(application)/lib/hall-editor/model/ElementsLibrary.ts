@@ -24,6 +24,9 @@ export class ElementsLibrary {
             this._rowConfig = ElementsLibraryUtils.getDefaultRowConfig();
             this._seatConfig = ElementsLibraryUtils.getDefaultSeatConfig();
         }
+        if (this._selectedObjectType === ObjectType.SEAT && !this._seatConfig) {
+            this._seatConfig = ElementsLibraryUtils.getDefaultSeatConfig();
+        }
     }
 
     public get selectedObjectType(): ObjectType | null {
