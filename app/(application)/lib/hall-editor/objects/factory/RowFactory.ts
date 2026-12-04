@@ -96,7 +96,9 @@ export default class RowFactory implements HallObjectFactory {
                     - (this._rowConfig.roundingRadius * Math.sin(currentFi) + polePoint.y)
                 );
 
-                const seat = new Seat(seatPoint);
+                //Угол поворота сидения
+                const roundingAngle = this._getRotationAngle(polePoint.x, seatPoint.x);
+                const seat = new Seat(seatPoint, { angle: roundingAngle });
 
                 if (!!this._rowConfig.rowNumber) {
                     seat.row = this._rowConfig.rowNumber;
@@ -114,6 +116,23 @@ export default class RowFactory implements HallObjectFactory {
 
         return seats;
         
+    }
+
+    private _getRotationAngle(poleX: number, seatPointX: number): number {
+        if (this._rowConfig.roundingRadius !== undefined) {
+            const deltaX = Math.abs(seatPointX - poleX);
+            if (seatPointX <= poleX) {
+                return Math.asin(deltaX / this._rowConfig.roundingRadius) * 180 / Math.PI;
+            }
+            else {
+                return - Math.asin(deltaX / this._rowConfig.roundingRadius) * 180 / Math.PI;
+            }
+            
+            
+        } 
+        else {
+            return 0
+        }
     }
 
     private _getLeftSeatPoint(clickPoint: Point): Point {

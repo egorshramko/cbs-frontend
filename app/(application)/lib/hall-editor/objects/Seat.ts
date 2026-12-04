@@ -1,4 +1,4 @@
-import { Circle, classRegistry, FabricObject, GroupProps, Point } from "fabric";
+import { Circle, classRegistry, FabricObject, GroupProps, Point, Rect } from "fabric";
 import { HallObject } from "./HallObject";
 
 interface SeatProps extends Partial<GroupProps> {
@@ -26,11 +26,14 @@ export class Seat extends HallObject {
             isDeserialization 
             ? pointOrObjects 
             : [
-                new Circle({
+                new Rect({
                     fill: "",
                     stroke: "black",
                     strokeWidth: Seat.baseStrokeWidth,
-                    radius: Seat.baseRadius
+                    width: Seat.baseRadius * 2,
+                    height: Seat.baseRadius * 2,
+                    rx: 5,
+                    ry: 5
                 })
             ];
 
@@ -40,14 +43,17 @@ export class Seat extends HallObject {
                     ...options,
                     lockScalingX: true,
                     lockScalingY: true,
-                    hasControls: false
+                    hasControls: false,
+                    padding: 3
                 } 
                 : {
+                    ...options,
                     left: (pointOrObjects as Point).x,
                     top: (pointOrObjects as Point).y,
                     lockScalingX: true,
                     lockScalingY: true,
-                    hasControls: false
+                    hasControls: false,
+                    padding: 3
                 });
     }
 
