@@ -30,8 +30,8 @@ export class Seat extends HallObject {
                     fill: "",
                     stroke: "black",
                     strokeWidth: Seat.baseStrokeWidth,
-                    width: Seat.baseRadius * 2,
-                    height: Seat.baseRadius * 2,
+                    width: options.width !== undefined && options.width !== null ? options.width : 20,
+                    height: options.height !== undefined && options.height !== null ? options.height : 20,
                     rx: 5,
                     ry: 5
                 })
@@ -47,7 +47,7 @@ export class Seat extends HallObject {
                     padding: 3
                 } 
                 : {
-                    ...options,
+                    angle: options.angle,
                     left: (pointOrObjects as Point).x,
                     top: (pointOrObjects as Point).y,
                     lockScalingX: true,

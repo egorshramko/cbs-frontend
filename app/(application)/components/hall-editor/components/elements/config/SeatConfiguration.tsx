@@ -18,6 +18,14 @@ export default function SeatConfiguration({
     }
   }
 
+  function handleChangeSeatSideSize(value: number | null) {
+    const config = {...seatConfiguration};
+    if (value !== null) {
+      config.seatSize = value;
+      onChangeSeatConfiguration(config);
+    }
+  }
+
   return (
     <Box sx={{
       display: "flex",
@@ -32,6 +40,14 @@ export default function SeatConfiguration({
         size="small" 
         helperText="Значение должно быть от 1 до 400" 
         onValueChange={ handleChangeElementsCount } />
+      <NumberField
+        label="Размер места"
+        min={ 20 }
+        max={ 100 }
+        value = { seatConfiguration.seatSize }
+        size="small"
+        onValueChange={ handleChangeSeatSideSize }
+      />
     </Box>
   );
 

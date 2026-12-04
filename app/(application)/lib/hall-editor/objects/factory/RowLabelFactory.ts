@@ -14,7 +14,8 @@ export default class RowLabelFactory implements HallObjectFactory {
 
     public createObject(point: Point): HallObject {
         return new RowLabel(point, {
-            _rowNumber: this._config.rowNumber
+            _rowNumber: this._config.rowNumber,
+            fontSize: this._config.rowLabelSize
         });
     }
 

@@ -28,18 +28,6 @@ export default function HallEditorElementsLibrary({
     onChangeElement(element);
   }
 
-  function handleChangeElementsCount(
-    value: number | null,
-    eventDetails: NumberFieldRootChangeEventDetails
-  ) {
-    if (value !== null) {
-      controller?.handleEvent(EditorEvent.CHANGE_ELEMENTS_COUNT, {
-        elementsCount: value
-      });
-    }
-    
-  }
-
   return (
     <Box sx={{
       display: "flex",

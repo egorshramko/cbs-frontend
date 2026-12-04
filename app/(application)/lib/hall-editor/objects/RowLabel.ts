@@ -1,4 +1,4 @@
-import { classRegistry, FabricObject, FabricText, GroupProps, Point } from "fabric";
+import { classRegistry, FabricObject, FabricText, GroupProps, Point, TextProps } from "fabric";
 import { HallObject } from "./HallObject";
 
 interface RowLabelProps extends Partial<GroupProps> {
@@ -14,7 +14,7 @@ export default class RowLabel extends HallObject {
 
     constructor(
         pointOrObjects: Point | FabricObject[],
-        options: RowLabelProps = {}
+        options: RowLabelProps & Partial<TextProps> = {}
     ) {
 
         const isDeserialization = Array.isArray(pointOrObjects);
@@ -27,7 +27,10 @@ export default class RowLabel extends HallObject {
             : [
                 new FabricText(rowLabelText, {
                     fontFamily: "Inter, sans-serif",
-                    fontSize: 14
+                    fontSize: options.fontSize !== undefined && 
+                        options.fontSize !== null 
+                            ? options.fontSize 
+                            : 14      
                 })
             ];
 

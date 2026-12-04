@@ -8,13 +8,15 @@ export default class ElementsLibraryUtils {
         return {
             placesCount: 10,
             rounded: false,
-            numerationDirection: RowNumerationDirectionData.LEFT_TO_RIGHT
+            numerationDirection: RowNumerationDirectionData.LEFT_TO_RIGHT,
+            rowLabelSize: 14
         };
     }
 
     public static getDefaultSeatConfig(): SeatConfigData {
         return {
-            seatsCount: 1
+            seatsCount: 1,
+            seatSize: 20
         }
     }
     

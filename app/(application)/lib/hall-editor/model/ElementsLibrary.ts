@@ -22,6 +22,7 @@ export class ElementsLibrary {
         this._selectedObjectType = type;
         if (this._selectedObjectType === ObjectType.ROW && !this._rowConfig) {
             this._rowConfig = ElementsLibraryUtils.getDefaultRowConfig();
+            this._seatConfig = ElementsLibraryUtils.getDefaultSeatConfig();
         }
     }
 
@@ -55,12 +56,12 @@ export class ElementsLibrary {
                     return new ScreenFactory();
                 case ObjectType.SEAT:
                     if (this._seatConfig !== undefined) {
-                        return new SeatFactory(this._seatConfig.seatsCount);
+                        return new SeatFactory(this._seatConfig);
                     }
                     break;
                 case ObjectType.ROW:
-                    if (this._rowConfig !== undefined) {
-                        return new RowFactory(this._rowConfig);
+                    if (this._rowConfig !== undefined && this._seatConfig !== undefined) {
+                        return new RowFactory(this._rowConfig, this._seatConfig);
                     }
                     break;
                 case ObjectType.ROW_LABEL:

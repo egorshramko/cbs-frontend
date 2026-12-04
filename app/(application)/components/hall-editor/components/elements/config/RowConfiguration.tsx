@@ -2,6 +2,7 @@
 import NumberField from "@/app/(application)/components/NumberField";
 import RowConfigData from "@/app/(application)/lib/hall-editor/events/data/RowConfigData";
 import { RowNumerationDirectionData } from "@/app/(application)/lib/hall-editor/events/data/RowNumerationDirection";
+import SeatConfigData from "@/app/(application)/lib/hall-editor/events/data/SeatConfigData";
 import { Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Select, SelectChangeEvent } from "@mui/material";
 import Box from "@mui/material/Box";
 import { ChangeEvent, useState } from "react";
@@ -44,12 +45,14 @@ function RoundingRadius({
   }
 }
 
+export type SeatRowConfigData = Partial<RowConfigData> & Partial<SeatConfigData>;
+
 export default function RowConfiguration({
   rowConfiguration,
   onChangeConfiguration
 } : {
-  rowConfiguration: RowConfigData,
-  onChangeConfiguration: (config: RowConfigData) => void
+  rowConfiguration: SeatRowConfigData,
+  onChangeConfiguration: (config: SeatRowConfigData) => void
 }) {
 
   const [showRoundingRadius, setShowRoundingRadius] = useState(false);
@@ -97,6 +100,22 @@ export default function RowConfiguration({
     onChangeConfiguration(config);
   }
 
+  function handleChangeSeatSideSize(value: number | null) {
+    const config = {...rowConfiguration};
+    if (value !== null) {
+      config.seatSize = value;
+      onChangeConfiguration(config);
+    }
+  }
+
+  function handleChangeLabelSize(value: number | null) {
+    const config = {...rowConfiguration};
+    if (value !== null) {
+      config.rowLabelSize = value;
+      onChangeConfiguration(config);
+    }
+  }
+
   return (
     <Box sx={{
       display: "flex",
@@ -118,6 +137,24 @@ export default function RowConfiguration({
           size="small" 
           value={ rowConfiguration.placesCount }
           onValueChange={ handleChangePlacesCount } />
+      </Box>
+      <Box sx={{
+        display: "flex",
+        gap: "10px"
+      }}>
+        <NumberField
+          label="Размер места"
+          min={ 20 }
+          max={ 100 }
+          value = { rowConfiguration.seatSize }
+          size="small"
+          onValueChange={ handleChangeSeatSideSize } />
+        <NumberField
+          label="Размер метки"
+          min={ 10 }
+          value={ rowConfiguration.rowLabelSize }
+          size="small"
+          onValueChange={ handleChangeLabelSize } />
       </Box>
       <Box sx={{
         display: "flex",

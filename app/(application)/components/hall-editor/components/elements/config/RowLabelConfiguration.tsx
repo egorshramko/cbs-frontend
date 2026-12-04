@@ -16,6 +16,14 @@ export default function RowLabelConfiguration({
     onChangeConfiguration(config); 
   }
 
+  function handleChangeSize(value: number | null) {
+    const config = {...rowLabelConfiguration};
+    if (value !== null) {
+      config.rowLabelSize = value;
+      onChangeConfiguration(config);
+    }
+  }
+
   return (
     <Box sx={{
       display: "flex", 
@@ -28,6 +36,12 @@ export default function RowLabelConfiguration({
         min={ 0 }
         value={ !rowLabelConfiguration.rowNumber ? null : rowLabelConfiguration.rowNumber }
         onValueChange={ handleChangeRowNumber } />
+      <NumberField 
+        label="Размер метки"
+        size="small"
+        min={ 10 }
+        value={ rowLabelConfiguration.rowLabelSize }
+        onValueChange={ handleChangeSize } />
     </Box>
   );
 

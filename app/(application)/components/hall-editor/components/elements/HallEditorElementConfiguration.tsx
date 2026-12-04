@@ -1,6 +1,6 @@
 import { IEditorController } from "@/app/(application)/lib/hall-editor/controller/IEditorController";
 import { ObjectType } from "@/app/(application)/lib/hall-editor/objects/ObjectType";
-import RowConfiguration from "./config/RowConfiguration";
+import RowConfiguration, { SeatRowConfigData } from "./config/RowConfiguration";
 import { useState } from "react";
 import RowConfigData from "@/app/(application)/lib/hall-editor/events/data/RowConfigData";
 import ElementsLibraryUtils from "@/app/(application)/lib/hall-editor/model/util/ElementsLibraryUtils";
@@ -17,13 +17,15 @@ export default function HallEditorElementConfiguration({
   controller?: IEditorController
 }) {
 
-  const [rowConfiguration, setRowConfiguration] = useState<RowConfigData>(
-    ElementsLibraryUtils.getDefaultRowConfig());
+  const [rowConfiguration, setRowConfiguration] = useState<SeatRowConfigData>({
+    ...ElementsLibraryUtils.getDefaultRowConfig(),
+    ...ElementsLibraryUtils.getDefaultSeatConfig()
+  });
 
   const [seatConfiguration, setSeatConfiguration] = useState<SeatConfigData>(
     ElementsLibraryUtils.getDefaultSeatConfig());
 
-  function handleChangeRowConfiguration(config: RowConfigData) {
+  function handleChangeRowConfiguration(config: SeatRowConfigData) {
     setRowConfiguration(config);
     controller?.handleEvent(EditorEvent.CHANGE_CONFIG, config);
   }
@@ -51,7 +53,7 @@ export default function HallEditorElementConfiguration({
   if (selectedElement === ObjectType.ROW_LABEL) {
     return (
       <RowLabelConfiguration
-        rowLabelConfiguration={ rowConfiguration } 
+        rowLabelConfiguration={ rowConfiguration as RowConfigData } 
         onChangeConfiguration={ handleChangeRowConfiguration }
         />
     );
