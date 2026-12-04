@@ -129,6 +129,11 @@ export default class RowFactory implements HallObjectFactory {
     //Получение меток ряда
     private _getRowLabels(leftSeatPoint: Point, rightSeatPoint: Point): HallObject[] {
 
+        //Если не задан номер ряда, метки не создаются
+        if (this._rowConfig.rowNumber === undefined) {
+            return [];
+        }
+
         const leftRowLabelX = leftSeatPoint.x - this._getSeatGap() - 20;
         const rightRowLabelX = rightSeatPoint.x + this._getSeatGap() + 20;
 
