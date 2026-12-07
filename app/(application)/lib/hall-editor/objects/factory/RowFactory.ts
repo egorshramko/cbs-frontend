@@ -140,7 +140,8 @@ export default class RowFactory implements HallObjectFactory {
     private _getRowLabels(leftSeatPoint: Point, rightSeatPoint: Point): HallObject[] {
 
         //Если не задан номер ряда, метки не создаются
-        if (this._rowConfig.rowNumber === undefined) {
+        //Также метки не создаются, если не проставлен соответствующий чекбокс
+        if (this._rowConfig.rowNumber === undefined || !this._rowConfig.createLabel) {
             return [];
         }
 

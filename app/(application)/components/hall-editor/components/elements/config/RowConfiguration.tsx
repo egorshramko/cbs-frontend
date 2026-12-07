@@ -116,6 +116,12 @@ export default function RowConfiguration({
     }
   }
 
+  function handleChangeCreateLabelFlag(event: ChangeEvent<HTMLInputElement, Element>, checked: boolean) {
+    const config = {...rowConfiguration};
+    config.createLabel = checked;
+    onChangeConfiguration(config);
+  }
+
   return (
     <Box sx={{
       display: "flex",
@@ -154,12 +160,22 @@ export default function RowConfiguration({
           min={ 10 }
           value={ rowConfiguration.rowLabelSize }
           size="small"
-          onValueChange={ handleChangeLabelSize } />
+          onValueChange={ handleChangeLabelSize } 
+          disabled={ !rowConfiguration.createLabel } />
       </Box>
       <Box sx={{
         display: "flex",
         flexDirection: "column"
       }}>
+        <FormControlLabel 
+          control={
+            <Checkbox
+              defaultChecked={ true }
+              value={ rowConfiguration.createLabel }
+              onChange={ handleChangeCreateLabelFlag } />
+          }
+          label="Добавлять метку"
+        />
         <FormControlLabel 
           control={
             <Checkbox 

@@ -7,4 +7,5 @@ export default interface RowConfigData {
     roundingRadius?: number;
     numerationDirection: RowNumerationDirectionData;
     rowLabelSize: number;
+    createLabel: boolean;
 }

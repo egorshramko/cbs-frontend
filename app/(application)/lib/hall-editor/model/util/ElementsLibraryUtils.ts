@@ -9,7 +9,8 @@ export default class ElementsLibraryUtils {
             placesCount: 10,
             rounded: false,
             numerationDirection: RowNumerationDirectionData.LEFT_TO_RIGHT,
-            rowLabelSize: 14
+            rowLabelSize: 14,
+            createLabel: true
         };
     }
 
