@@ -1,17 +1,16 @@
-import { EditorEventData } from "../events/data/EditorEventData";
 import { EditorEvent } from "../events/EditorEvent";
-import { HallEditorCanvas } from "../HallEditorCanvas";
+import AbstractHallCanvas from "../AbstractHallCanvas";
 import { IEditorController } from "./IEditorController";
 
 export default class JsonController implements IEditorController {
 
-    private _hallEditorCanvas: HallEditorCanvas;
+    private _hallEditorCanvas: AbstractHallCanvas;
 
-    constructor(hallEditorCanvas: HallEditorCanvas) {
+    constructor(hallEditorCanvas: AbstractHallCanvas) {
         this._hallEditorCanvas = hallEditorCanvas;
     }
 
-    public handleEvent(event: EditorEvent, data?: EditorEventData) {
+    public handleEvent(event: EditorEvent) {
         switch (event) {
             case EditorEvent.EXPORT_JSON:
                 this._handleExportJsonEvent();
