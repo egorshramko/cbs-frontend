@@ -11,7 +11,9 @@ export default function HallSchemeWrapper() {
       <Typography variant="h6">
         Выберите места
       </Typography>
-      <HallScheme backgroundColor="#E8E8E8"/>
+      <HallScheme 
+        backgroundColor="#E8E8E8"
+        hallSchemeUrl="/galaxy_hall_7.json" />
     </Box>
   );
 }

@@ -47,7 +47,6 @@ export default class JsonController implements IEditorController {
     private async _handleImportJsonEvent() {
 
         const json: string = await this._fileLoader.getFileContent();
-
         await this._hallEditorCanvas.loadCanvasFromJson(json);
 
     }
