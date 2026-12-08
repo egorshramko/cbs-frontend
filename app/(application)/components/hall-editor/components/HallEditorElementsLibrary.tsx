@@ -28,18 +28,6 @@ export default function HallEditorElementsLibrary({
     onChangeElement(element);
   }
 
-  function handleChangeElementsCount(
-    value: number | null,
-    eventDetails: NumberFieldRootChangeEventDetails
-  ) {
-    if (value !== null) {
-      controller?.handleEvent(EditorEvent.CHANGE_ELEMENTS_COUNT, {
-        elementsCount: value
-      });
-    }
-    
-  }
-
   return (
     <Box sx={{
       display: "flex",
@@ -66,21 +54,10 @@ export default function HallEditorElementsLibrary({
         <ToggleButton value="row" aria-label="row">
           Ряд
         </ToggleButton>
+        <ToggleButton value="row-label" aria-label="row-label">
+          Метка ряда
+        </ToggleButton>
       </ToggleButtonGroup>
-      <Box sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "stretch"
-      }}>
-        <NumberField 
-          label="Количество элементов" 
-          min={ 1 } 
-          max={ 400 } 
-          defaultValue={ 1 } 
-          size="small" 
-          helperText="Значение должно быть от 1 до 400" 
-          onValueChange={ handleChangeElementsCount } />
-      </Box>
       <HallEditorElementConfiguration 
         selectedElement={ selectedElement as ObjectType } 
         controller={ controller }
