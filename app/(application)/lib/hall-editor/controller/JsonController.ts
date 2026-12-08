@@ -16,13 +16,13 @@ export default class JsonController implements IEditorController {
         this._fileLoader = fileLoader;
     }
 
-    public handleEvent(event: EditorEvent) {
+    public async handleEvent(event: EditorEvent) {
         switch (event) {
             case EditorEvent.EXPORT_JSON:
                 this._handleExportJsonEvent();
                 break;
             case EditorEvent.IMPORT_JSON:
-                this._handleImportJsonEvent();
+                await this._handleImportJsonEvent();
                 break;
         }
     }
@@ -44,35 +44,11 @@ export default class JsonController implements IEditorController {
         URL.revokeObjectURL(url);
     }
 
-    private _handleImportJsonEvent() {
-        const fileInput = document.createElement('input');
-        fileInput.type = "file";
-        fileInput.hidden = true;
-        fileInput.accept = ".json";
+    private async _handleImportJsonEvent() {
 
-        fileInput.addEventListener("change", async () => {
-            const file = fileInput.files?.[0];
+        const json: string = await this._fileLoader.getFileContent();
 
-            if (!file) {
-                fileInput.remove();
-                return;
-            }
-
-            const fileContent = await file.text();
-
-            try {
-                await this._hallEditorCanvas.loadCanvasFromJson(fileContent);
-            }
-            catch (ex) {
-                console.error(ex);
-            }
-            finally {
-                fileInput.remove();
-            }
-        });
-
-        document.body.appendChild(fileInput);
-        fileInput.click();
+        await this._hallEditorCanvas.loadCanvasFromJson(json);
 
     }
 
