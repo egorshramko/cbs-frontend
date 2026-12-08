@@ -11,7 +11,7 @@ export default function HallSchemeWrapper() {
       <Typography variant="h6">
         Выберите места
       </Typography>
-      <HallScheme />
+      <HallScheme backgroundColor="#E8E8E8"/>
     </Box>
   );
 }
