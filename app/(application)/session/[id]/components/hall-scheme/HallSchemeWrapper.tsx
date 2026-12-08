@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import HallScheme from "./HallScheme";
+import HallScheme from "../../../../components/hall-reader/HallScheme";
 
 export default function HallSchemeWrapper() {
   return (
