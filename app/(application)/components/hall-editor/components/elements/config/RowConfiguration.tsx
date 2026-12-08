@@ -150,14 +150,14 @@ export default function RowConfiguration({
       }}>
         <NumberField
           label="Размер места"
-          min={ 20 }
+          min={ 10 }
           max={ 100 }
           value = { rowConfiguration.seatSize }
           size="small"
           onValueChange={ handleChangeSeatSideSize } />
         <NumberField
           label="Размер метки"
-          min={ 10 }
+          min={ 5 }
           value={ rowConfiguration.rowLabelSize }
           size="small"
           onValueChange={ handleChangeLabelSize } 
