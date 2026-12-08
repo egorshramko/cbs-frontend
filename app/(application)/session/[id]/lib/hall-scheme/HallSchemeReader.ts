@@ -1,7 +1,8 @@
+import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
 import { Canvas } from "fabric";
 
-export default class HallSchemeReader extends Canvas {
+export default class HallSchemeReader extends AbstractHallCanvas {
 
     constructor(
         canvas?: HTMLCanvasElement,
@@ -10,6 +11,10 @@ export default class HallSchemeReader extends Canvas {
 
         super(canvas, options);
         super.requestRenderAll();
+    }
+
+    async loadCanvasFromJson(json: string): Promise<void> {
+
     }
 
 }

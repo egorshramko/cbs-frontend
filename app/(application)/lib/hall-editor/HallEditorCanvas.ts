@@ -3,6 +3,7 @@ import type { CanvasEvents, CanvasOptions, FabricObject, Point, TEvent, TOptions
 import { IEditorController } from "./controller/IEditorController";
 import { EditorEvent } from "./events/EditorEvent";
 import { HallObject } from "./objects/HallObject";
+import AbstractHallCanvas from "./AbstractHallCanvas";
 
 export type TCanvasOptions = TOptions<CanvasOptions>;
 export type SelectionCreatedEvent = CanvasEvents['selection:created'];
@@ -10,7 +11,7 @@ export type ObjectMovingEvent = CanvasEvents['object:moving'];
 export type ObjectScalingEvent = CanvasEvents['object:scaling'];
 export type SelectionUpdatedEvent = CanvasEvents['selection:updated'];
 
-export class HallEditorCanvas extends Canvas {
+export class HallEditorCanvas extends AbstractHallCanvas {
     
     private _controller?: IEditorController;
     private _hadSelectionBeforeClick: boolean;
