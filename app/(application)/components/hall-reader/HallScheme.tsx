@@ -25,7 +25,8 @@ export default function HallScheme({
       height: 600
     });
 
-    const jsonController = new JsonController(canvas);
+    //const jsonController = new JsonController(canvas);
+    
 
     return () => {
       canvas.dispose();

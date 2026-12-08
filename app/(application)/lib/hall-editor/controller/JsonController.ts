@@ -1,13 +1,19 @@
 import { EditorEvent } from "../events/EditorEvent";
 import AbstractHallCanvas from "../AbstractHallCanvas";
 import { IEditorController } from "./IEditorController";
+import IFileLoader from "../../file-loader/IFileLoader";
 
 export default class JsonController implements IEditorController {
 
     private _hallEditorCanvas: AbstractHallCanvas;
+    private _fileLoader: IFileLoader;
 
-    constructor(hallEditorCanvas: AbstractHallCanvas) {
+    constructor(
+            hallEditorCanvas: AbstractHallCanvas,
+            fileLoader: IFileLoader) 
+    {
         this._hallEditorCanvas = hallEditorCanvas;
+        this._fileLoader = fileLoader;
     }
 
     public handleEvent(event: EditorEvent) {

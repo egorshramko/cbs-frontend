@@ -15,6 +15,7 @@ import { EditorEventData } from "../../lib/hall-editor/events/data/EditorEventDa
 import ObjectPropertiesController from "../../lib/hall-editor/controller/ObjectPropertiesController";
 import HallSchemeControlPanel from "./components/HallSchemeControlPanel";
 import JsonController from "../../lib/hall-editor/controller/JsonController";
+import UserWindowFileLoader from "../../lib/file-loader/UserWindowFileLoader";
 
 export default function HallEditorMain() {
 
@@ -71,7 +72,7 @@ export default function HallEditorMain() {
 
     setElementsLibraryController(new ElementsLibraryController(library));
     setObjectPropsController(new ObjectPropertiesController(canvas, reactEventHandler));
-    setJsonController(new JsonController(canvas));
+    setJsonController(new JsonController(canvas, new UserWindowFileLoader()));
 
     return () => {
       canvas.dispose();
