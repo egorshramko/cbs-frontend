@@ -37,4 +37,8 @@ const nextConfig: NextConfig = {
 
 };
 
+module.exports = {
+  allowedDevOrigins: [process.env.DEV_ORIGIN],
+}
+
 export default nextConfig;
