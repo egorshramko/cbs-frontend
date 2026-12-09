@@ -117,6 +117,16 @@ export class Seat extends HallObject {
             if (!!this.canvas) {
                 this.scaleToWidth(this.width * 1.1);
                 this.scaleToHeight(this.height * 1.1);
+
+                if (!!this.vipId) {
+                    this.canvas.getObjects()
+                        .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
+                        .forEach(obj => {
+                            obj.scaleToWidth(obj.width * 1.1);
+                            obj.scaleToHeight(obj.height * 1.1);
+                        });
+                }
+
                 this.canvas.requestRenderAll();
             }
 
@@ -127,6 +137,16 @@ export class Seat extends HallObject {
             if (!!this.canvas) {
                 this.scaleToWidth(this.width);
                 this.scaleToHeight(this.height);
+
+                if (!!this.vipId) {
+                    this.canvas.getObjects()
+                        .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
+                        .forEach(obj => {
+                            obj.scaleToWidth(obj.width);
+                            obj.scaleToHeight(obj.height);
+                        });
+                }
+
                 this.canvas.requestRenderAll();
             }
 
