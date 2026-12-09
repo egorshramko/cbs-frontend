@@ -71,6 +71,10 @@ export default class RowLabel extends HallObject {
         this.hoverCursor = 'default';
     }
 
+    public initEvents(): void {
+        
+    }
+
     private _updateLabelText() {
         const components = this.getObjects();
         if (!!components && components.length > 0) {

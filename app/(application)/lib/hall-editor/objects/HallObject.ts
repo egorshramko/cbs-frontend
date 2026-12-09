@@ -2,6 +2,8 @@ import { FabricObject, Group, GroupProps } from "fabric";
 
 export abstract class HallObject extends Group {
 
+    protected _readMode: boolean;
+
     constructor(
         objects: FabricObject[],
         options: Partial<GroupProps>
@@ -11,12 +13,17 @@ export abstract class HallObject extends Group {
             borderColor: "red",
             cornerColor: "red"
         });
+
+        this._readMode = false;
     }
 
     public abstract getType(): string;
 
+    abstract initEvents(): void;
+
     enableReadMode(): void {
         this.selectable = false;
+        this._readMode = true;
     }
 
 }

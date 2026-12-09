@@ -100,6 +100,38 @@ export class Seat extends HallObject {
         super.enableReadMode();
 
         this.hoverCursor = 'pointer';
+        this._initReadModeEvents();
+    }
+
+    public initEvents(): void {
+
+        if (!!this._readMode) {
+            this._initReadModeEvents();
+        }
+        
+    }
+
+    private _initReadModeEvents() {
+        this.on('mouseover', () => {
+
+            if (!!this.canvas) {
+                this.scaleToWidth(this.width * 1.1);
+                this.scaleToHeight(this.height * 1.1);
+                this.canvas.requestRenderAll();
+            }
+
+        });
+
+        this.on('mouseout', () => {
+
+            if (!!this.canvas) {
+                this.scaleToWidth(this.width);
+                this.scaleToHeight(this.height);
+                this.canvas.requestRenderAll();
+            }
+
+        });
+
     }
 
 }

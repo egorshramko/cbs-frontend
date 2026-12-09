@@ -88,6 +88,10 @@ export class HallScreen extends HallObject {
         return "Экран";
     }
 
+    public initEvents(): void {
+        
+    }
+
     public enableReadMode(): void {
         super.enableReadMode();
         this.hoverCursor = 'default';
