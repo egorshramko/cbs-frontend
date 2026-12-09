@@ -87,6 +87,11 @@ export class HallScreen extends HallObject {
     public getType(): string {
         return "Экран";
     }
+
+    public enableReadMode(): void {
+        super.enableReadMode();
+        this.hoverCursor = 'default';
+    }
 }
 
 classRegistry.setClass(HallScreen);

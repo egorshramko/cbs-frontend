@@ -15,4 +15,8 @@ export abstract class HallObject extends Group {
 
     public abstract getType(): string;
 
+    enableReadMode(): void {
+        this.selectable = false;
+    }
+
 }

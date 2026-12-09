@@ -96,6 +96,12 @@ export class Seat extends HallObject {
         return "Место";
     }
 
+    public enableReadMode(): void {
+        super.enableReadMode();
+
+        this.hoverCursor = 'pointer';
+    }
+
 }
 
 classRegistry.setClass(Seat);

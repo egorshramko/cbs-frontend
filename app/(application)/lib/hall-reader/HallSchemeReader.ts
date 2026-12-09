@@ -22,8 +22,18 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
     async loadCanvasFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
-        this._cropToContent();
+        this._prepareForWorking();
         this.requestRenderAll();
+    }
+
+    // Метод подготовки canvas к работе
+    private _prepareForWorking() {
+
+        //Обрезка холста до необходимых размеров
+        this._cropToContent();
+
+        //Включения режима чтения (запрет на редактирование схемы)
+        this._enableReadMode();
     }
 
     private _cropToContent() {
@@ -68,6 +78,11 @@ export default class HallSchemeReader extends AbstractHallCanvas {
             top: height / 2 + this._paddingY
         });
         object.setCoords();
+    }
+
+    private _enableReadMode() {
+        this.selection = false;
+        this.getHallObjects().forEach(obj => obj.enableReadMode());
     }
 
 }

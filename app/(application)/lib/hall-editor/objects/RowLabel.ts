@@ -65,6 +65,12 @@ export default class RowLabel extends HallObject {
         return "Метка ряда";
     }
 
+    public enableReadMode(): void {
+        super.enableReadMode();
+
+        this.hoverCursor = 'default';
+    }
+
     private _updateLabelText() {
         const components = this.getObjects();
         if (!!components && components.length > 0) {
