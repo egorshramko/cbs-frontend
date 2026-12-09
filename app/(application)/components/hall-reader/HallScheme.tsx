@@ -36,8 +36,8 @@ export default function HallScheme({
       backgroundColor: backgroundColor,
       width: 800,
       height: 600,
-      px: 20,
-      py: 20
+      px: 40,
+      py: 40
     });
 
     const jsonController = new JsonController(canvas, new UrlFileLoader(hallSchemeUrl));
