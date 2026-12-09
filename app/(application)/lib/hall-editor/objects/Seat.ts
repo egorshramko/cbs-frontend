@@ -1,4 +1,4 @@
-import { Circle, classRegistry, FabricObject, GroupProps, Point, Rect } from "fabric";
+import { classRegistry, FabricObject, GroupProps, Point, Rect } from "fabric";
 import { HallObject } from "./HallObject";
 
 interface SeatProps extends Partial<GroupProps> {

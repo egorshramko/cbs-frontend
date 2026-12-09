@@ -45,7 +45,7 @@ export default function HallScheme({
       canvas.dispose();
     }
     
-  }, [canvasRef, backgroundColor])
+  }, [canvasRef, backgroundColor, hallSchemeUrl])
   
   return (
     <Box>

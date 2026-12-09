@@ -1,4 +1,4 @@
-import { FabricObject, Group, GroupProps, ObjectEvents, Point, SerializedGroupProps, TOptions } from "fabric";
+import { FabricObject, Group, GroupProps } from "fabric";
 
 export abstract class HallObject extends Group {
 

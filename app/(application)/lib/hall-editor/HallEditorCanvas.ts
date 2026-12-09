@@ -1,4 +1,4 @@
-import { ActiveSelection, Canvas, Group } from "fabric";
+import { ActiveSelection } from "fabric";
 import type { CanvasEvents, CanvasOptions, FabricObject, Point, TEvent, TOptions, TPointerEvent, TPointerEventInfo } from 'fabric';
 import { IEditorController } from "./controller/IEditorController";
 import { EditorEvent } from "./events/EditorEvent";
@@ -93,7 +93,7 @@ export class HallEditorCanvas extends AbstractHallCanvas {
         });
     }
 
-    private _handleCreateSelection(event: SelectionCreatedEvent) {
+    private _handleCreateSelection() {
 
         console.debug("selection created");
 
@@ -120,7 +120,7 @@ export class HallEditorCanvas extends AbstractHallCanvas {
         
     }
 
-    private _handleUpdateSelection(event: SelectionUpdatedEvent) {
+    private _handleUpdateSelection() {
         this._controller?.handleEvent(EditorEvent.OBJECT_SELECTED, {
             object: this.getActiveObject()
         });
