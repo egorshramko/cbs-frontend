@@ -35,7 +35,9 @@ export default function HallScheme({
     const canvas = new HallSchemeReader(canvasRef.current, {
       backgroundColor: backgroundColor,
       width: 800,
-      height: 600
+      height: 600,
+      px: 20,
+      py: 20
     });
 
     const jsonController = new JsonController(canvas, new UrlFileLoader(hallSchemeUrl));

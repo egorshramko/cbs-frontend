@@ -1,21 +1,74 @@
 import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
+import { ActiveSelection, FabricObject } from "fabric";
 
 export default class HallSchemeReader extends AbstractHallCanvas {
 
+    private _paddingX: number;
+    private _paddingY: number;
+
     constructor(
         canvas?: HTMLCanvasElement,
-        options?: TCanvasOptions
+        options?: TCanvasOptions & { px?: number, py?: number }
     ) {
 
         super(canvas, options);
+
+        this._paddingX = !!options?.px ? options.px : 0;
+        this._paddingY = !!options?.py ? options.py : 0;
+
         super.requestRenderAll();
     }
 
     async loadCanvasFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
-        this.getObjects().forEach(obj => obj.setCoords());
+        this._cropToContent();
+        //this.getObjects().forEach(obj => obj.setCoords());
         this.requestRenderAll();
+    }
+
+    private _cropToContent() {
+        this._selectAllObjects();
+        this._moveActiveObjectToTopLeftCorner();
+
+        const activeObject = this.getActiveObject();
+        if (!!activeObject) {
+            this.setDimensions({
+                width: activeObject.width + 2 * this._paddingX,
+                height: activeObject.height + 2 * this._paddingY
+            });
+        }
+        this.discardActiveObject();
+    }
+
+    private _selectAllObjects() {
+        const allObjectsSelection = new ActiveSelection(this.getObjects());
+        this.setActiveObject(allObjectsSelection);
+    }
+
+    private _moveActiveObjectToTopLeftCorner() {
+        const activeObject = this.getActiveObject();
+        if (!!activeObject) {
+            this._alignLeft(activeObject);
+            this._alignTop(activeObject);
+        }
+        
+    }
+
+    private _alignLeft(object: FabricObject) {
+        const width = object.getScaledWidth();
+        object.set({
+            left: width / 2 + this._paddingX
+        });
+        object.setCoords();
+    }
+
+    private _alignTop(object: FabricObject) {
+        const height = object.getScaledHeight();
+        object.set({
+            top: height / 2 + this._paddingY
+        });
+        object.setCoords();
     }
 
 }
