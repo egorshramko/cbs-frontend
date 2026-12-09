@@ -89,12 +89,18 @@ export class HallScreen extends HallObject {
     }
 
     public initEvents(): void {
-        
+
     }
 
     public enableReadMode(): void {
         super.enableReadMode();
         this.hoverCursor = 'default';
+        this.getObjects()
+            .filter(obj => obj instanceof FabricText)
+            .forEach(obj => obj.set({
+                text: obj.text.toUpperCase()
+            }));
+        this.canvas?.requestRenderAll();
     }
 }
 
