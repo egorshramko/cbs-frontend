@@ -23,7 +23,6 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     async loadCanvasFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
         this._cropToContent();
-        //this.getObjects().forEach(obj => obj.setCoords());
         this.requestRenderAll();
     }
 
