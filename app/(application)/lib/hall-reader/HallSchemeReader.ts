@@ -1,6 +1,7 @@
 import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
 import { ActiveSelection, FabricObject } from "fabric";
+import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
 
 export default class HallSchemeReader extends AbstractHallCanvas {
 
@@ -34,6 +35,9 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
         //Включения режима чтения (запрет на редактирование схемы)
         this._enableReadMode();
+
+        //Установка темы для зала
+        this._applyTheme();
     }
 
     private _cropToContent() {
@@ -83,6 +87,11 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     private _enableReadMode() {
         this.selection = false;
         this.getHallObjects().forEach(obj => obj.enableReadMode());
+    }
+
+    private _applyTheme() {
+        const theme = new ReaderThemeVisitor();
+        this.getHallObjects().forEach(obj => obj.setTheme(theme));
     }
 
 }
