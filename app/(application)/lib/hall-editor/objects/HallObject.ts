@@ -4,6 +4,7 @@ import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 export abstract class HallObject extends Group {
 
     protected _readMode: boolean;
+    protected _staticObject: boolean;
 
     constructor(
         objects: FabricObject[],
@@ -15,6 +16,7 @@ export abstract class HallObject extends Group {
             cornerColor: "red"
         });
 
+        this._staticObject = false;
         this._readMode = false;
     }
 
@@ -23,6 +25,10 @@ export abstract class HallObject extends Group {
     abstract initEvents(): void;
 
     abstract setTheme(themeVisitor: HallObjectThemeVisitor): void;
+
+    isStaticObject(): boolean {
+        return this._staticObject;
+    }
 
     enableReadMode(): void {
         this.selectable = false;

@@ -119,7 +119,7 @@ export class HallScreen extends HallObject {
                 fontWeight: 500,
                 charSpacing: 150
             }));
-        this.canvas?.requestRenderAll();
+        this._staticObject = true;
     }
 }
 

@@ -68,8 +68,8 @@ export default class RowLabel extends HallObject {
 
     public enableReadMode(): void {
         super.enableReadMode();
-
         this.hoverCursor = 'default';
+        this._staticObject = true;
     }
 
     public initEvents(): void {
