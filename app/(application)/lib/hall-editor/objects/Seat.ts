@@ -135,15 +135,15 @@ export class Seat extends HallObject {
 
                 if (!this._isHovered) {
                     this._isHovered = true;
-                    this.scaleToWidth(this.width * 1.1);
-                    this.scaleToHeight(this.height * 1.1);
+                    this.scaleToWidth(Math.round(this.width * 1.1));
+                    this.scaleToHeight(Math.round(this.height * 1.1));
 
                     if (!!this.vipId) {
                         this.canvas.getObjects()
                             .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
                             .forEach(obj => {
-                                obj.scaleToWidth(obj.width * 1.1);
-                                obj.scaleToHeight(obj.height * 1.1);
+                                obj.scaleToWidth(Math.round(obj.width * 1.1));
+                                obj.scaleToHeight(Math.round(obj.height * 1.1));
                                 if (obj instanceof Seat) {
                                     obj._isHovered = true;
                                 }
@@ -164,15 +164,15 @@ export class Seat extends HallObject {
 
                 if (!!this._isHovered) {
                     this._isHovered = false;
-                    this.scaleToWidth(this.width);
-                    this.scaleToHeight(this.height);
+                    this.scaleToWidth(Math.round(this.width));
+                    this.scaleToHeight(Math.round(this.height));
 
                     if (!!this.vipId) {
                         this.canvas.getObjects()
                             .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
                             .forEach(obj => {
-                                obj.scaleToWidth(obj.width);
-                                obj.scaleToHeight(obj.height);
+                                obj.scaleToWidth(Math.round(obj.width));
+                                obj.scaleToHeight(Math.round(obj.height));
                                 if (obj instanceof Seat) {
                                     obj._isHovered = false;
                                 }
