@@ -1,6 +1,6 @@
 import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
-import { ActiveSelection, FabricObject } from "fabric";
+import { ActiveSelection, Canvas, FabricObject, StaticCanvas } from "fabric";
 import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
 
 export default class HallSchemeReader extends AbstractHallCanvas {
@@ -8,8 +8,11 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     private _paddingX: number;
     private _paddingY: number;
 
+    private _backgroundCanvas: StaticCanvas;
+
     constructor(
         canvas?: HTMLCanvasElement,
+        backgroundCanvas?: HTMLCanvasElement,
         options?: TCanvasOptions & { px?: number, py?: number }
     ) {
 
@@ -17,6 +20,8 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
         this._paddingX = !!options?.px ? options.px : 0;
         this._paddingY = !!options?.py ? options.py : 0;
+
+        this._backgroundCanvas = new StaticCanvas(backgroundCanvas);
 
         super.requestRenderAll();
     }
@@ -93,6 +98,11 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         this.backgroundColor = "#ffffff";
         const theme = new ReaderThemeVisitor();
         this.getHallObjects().forEach(obj => obj.setTheme(theme));
+    }
+
+    public async dispose(): Promise<boolean> {
+        await this._backgroundCanvas.dispose();
+        return super.dispose();
     }
 
 }

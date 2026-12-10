@@ -13,7 +13,7 @@ export default function HallSchemeWrapper() {
       </Typography>
       <HallScheme 
         backgroundColor="#E8E8E8"
-        hallSchemeUrl="/galaxy_hall_7.json" />
+        hallSchemeUrl="/mir_hall_3.json" />
     </Box>
   );
 }
