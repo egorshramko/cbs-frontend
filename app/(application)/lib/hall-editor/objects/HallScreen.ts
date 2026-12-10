@@ -1,5 +1,6 @@
 import { classRegistry, FabricObject, FabricText, GroupProps, Path, Point } from "fabric";
 import { HallObject } from "./HallObject";
+import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
 export class HallScreen extends HallObject {
 
@@ -90,6 +91,10 @@ export class HallScreen extends HallObject {
 
     public initEvents(): void {
 
+    }
+
+    public setTheme(themeVisitor: HallObjectThemeVisitor) {
+        themeVisitor.applyThemeToHallScreen(this);
     }
 
     public enableReadMode(): void {

@@ -1,5 +1,6 @@
 import { classRegistry, FabricObject, FabricText, GroupProps, Point, TextProps } from "fabric";
 import { HallObject } from "./HallObject";
+import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
 interface RowLabelProps extends Partial<GroupProps> {
     _rowNumber?: number;
@@ -73,6 +74,10 @@ export default class RowLabel extends HallObject {
 
     public initEvents(): void {
         
+    }
+
+    public setTheme(themeVisitor: HallObjectThemeVisitor): void {
+        themeVisitor.applyThemeToRowLabel(this);
     }
 
     private _updateLabelText() {

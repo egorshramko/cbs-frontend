@@ -1,4 +1,5 @@
 import { FabricObject, Group, GroupProps } from "fabric";
+import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
 export abstract class HallObject extends Group {
 
@@ -20,6 +21,8 @@ export abstract class HallObject extends Group {
     public abstract getType(): string;
 
     abstract initEvents(): void;
+
+    abstract setTheme(themeVisitor: HallObjectThemeVisitor): void;
 
     enableReadMode(): void {
         this.selectable = false;

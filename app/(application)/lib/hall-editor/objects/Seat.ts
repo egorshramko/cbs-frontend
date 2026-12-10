@@ -1,5 +1,6 @@
 import { classRegistry, FabricObject, GroupProps, Point, Rect } from "fabric";
 import { HallObject } from "./HallObject";
+import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
 interface SeatProps extends Partial<GroupProps> {
     row?: number;
@@ -109,6 +110,10 @@ export class Seat extends HallObject {
             this._initReadModeEvents();
         }
         
+    }
+
+    public setTheme(themeVisitor: HallObjectThemeVisitor) {
+        themeVisitor.applyThemeToSeat(this);
     }
 
     private _initReadModeEvents() {
