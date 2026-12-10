@@ -61,6 +61,14 @@ export class Seat extends HallObject {
                 });
     }
 
+    public setFill(fill: string) {
+        this.getObjects().forEach(obj => obj.fill = fill);
+    } 
+
+    public setStroke(stroke: string) {
+        this.getObjects().forEach(obj => obj.stroke = stroke);
+    }
+
     public setRow(row: number) {
         this.row = row;
     }

@@ -85,6 +85,18 @@ export class HallScreen extends HallObject {
         this._screenLine.setCoords();
     }
 
+    public setColor(color: string) {
+        this.getObjects('Path').forEach(path => path.stroke = color);
+        this.getObjects('Text').forEach(text => {
+            if (text instanceof FabricText) {
+                console.debug("text is FabricText");
+                text.set({
+                    fill: color
+                });
+            }
+        });
+    }
+
     public getType(): string {
         return "Экран";
     }
@@ -103,7 +115,9 @@ export class HallScreen extends HallObject {
         this.getObjects()
             .filter(obj => obj instanceof FabricText)
             .forEach(obj => obj.set({
-                text: obj.text.toUpperCase()
+                text: obj.text.toUpperCase(),
+                fontWeight: 500,
+                charSpacing: 150
             }));
         this.canvas?.requestRenderAll();
     }
