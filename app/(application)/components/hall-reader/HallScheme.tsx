@@ -51,9 +51,17 @@ export default function HallScheme({
   }, [canvasRef, backgroundColor, hallSchemeUrl])
   
   return (
-    <Box>
-      <HallEditorArea canvasRef={ backgroundCanvasRef } />
-      <HallEditorArea canvasRef={ canvasRef } />     
+    <Box sx={{
+      display: "flex",
+      justifyContent: "center"
+    }}>
+      <HallEditorArea sx={{
+        zIndex: 0
+      }} 
+      canvasRef={ backgroundCanvasRef } />
+      <HallEditorArea sx={{
+        zIndex: 1
+      }} canvasRef={ canvasRef } />     
     </Box>
   )
 }
