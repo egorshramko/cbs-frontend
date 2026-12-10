@@ -90,6 +90,7 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     }
 
     private _applyTheme() {
+        this.backgroundColor = "#ffffff";
         const theme = new ReaderThemeVisitor();
         this.getHallObjects().forEach(obj => obj.setTheme(theme));
     }
