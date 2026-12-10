@@ -3,6 +3,8 @@ import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCa
 import { ActiveSelection, Canvas, FabricObject, StaticCanvas } from "fabric";
 import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
 
+type Dimensions = { width: number; height: number };
+
 export default class HallSchemeReader extends AbstractHallCanvas {
 
     private _paddingX: number;
@@ -43,6 +45,9 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
         //Установка темы для зала
         this._applyTheme();
+
+        //Перенос статичных элементов на фон для оптимизации перерисовки
+        this._moveStaticElementsToBackground();
     }
 
     private _cropToContent() {
@@ -50,13 +55,32 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         this._moveActiveObjectToTopLeftCorner();
 
         const activeObject = this.getActiveObject();
+
+        
+
         if (!!activeObject) {
-            this.setDimensions({
-                width: activeObject.width + 2 * this._paddingX,
-                height: activeObject.height + 2 * this._paddingY
-            });
+            const dimensions = this._calculateDimensions(
+                activeObject.width, 
+                activeObject.height, 
+                this._paddingX, 
+                this._paddingY);
+
+            this.setDimensions(dimensions);
+            this._backgroundCanvas.setDimensions(dimensions);
         }
         this.discardActiveObject();
+    }
+
+    private _calculateDimensions(
+        width: number, 
+        height: number, 
+        px: number, 
+        py: number): Partial<Dimensions> 
+    {
+        return {
+            width: width + 2 * px,
+            height: height + 2 * py
+        }
     }
 
     private _selectAllObjects() {
@@ -95,9 +119,16 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     }
 
     private _applyTheme() {
-        this.backgroundColor = "#ffffff";
+        this.backgroundColor = "";
+        this._backgroundCanvas.backgroundColor = "#ffffff";
         const theme = new ReaderThemeVisitor();
         this.getHallObjects().forEach(obj => obj.setTheme(theme));
+    }
+
+    private _moveStaticElementsToBackground() {
+        const staticObjects = this.getHallObjects().filter(obj => obj.isStaticObject());
+        this.remove(...staticObjects);
+        this._backgroundCanvas.add(...staticObjects);
     }
 
     public async dispose(): Promise<boolean> {
