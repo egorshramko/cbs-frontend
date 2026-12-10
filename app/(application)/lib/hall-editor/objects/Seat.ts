@@ -22,6 +22,8 @@ export class Seat extends HallObject {
     declare vipId?: string;
     declare vipPlaceExtension?: string;
 
+    private _isHovered: boolean;
+
     constructor(pointOrObjects: Point | FabricObject[], options: SeatProps = {}) {
 
         const isDeserialization = Array.isArray(pointOrObjects);
@@ -59,6 +61,8 @@ export class Seat extends HallObject {
                     hasControls: false,
                     padding: 3
                 });
+
+        this._isHovered = false;
     }
 
     public setFill(fill: string) {
@@ -128,19 +132,28 @@ export class Seat extends HallObject {
         this.on('mouseover', () => {
 
             if (!!this.canvas) {
-                this.scaleToWidth(this.width * 1.1);
-                this.scaleToHeight(this.height * 1.1);
 
-                if (!!this.vipId) {
-                    this.canvas.getObjects()
-                        .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
-                        .forEach(obj => {
-                            obj.scaleToWidth(obj.width * 1.1);
-                            obj.scaleToHeight(obj.height * 1.1);
-                        });
+                if (!this._isHovered) {
+                    this._isHovered = true;
+                    this.scaleToWidth(this.width * 1.1);
+                    this.scaleToHeight(this.height * 1.1);
+
+                    if (!!this.vipId) {
+                        this.canvas.getObjects()
+                            .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
+                            .forEach(obj => {
+                                obj.scaleToWidth(obj.width * 1.1);
+                                obj.scaleToHeight(obj.height * 1.1);
+                                if (obj instanceof Seat) {
+                                    obj._isHovered = true;
+                                }
+                                
+                            });
+                    }
+
+                    this.canvas.requestRenderAll();
                 }
-
-                this.canvas.requestRenderAll();
+                
             }
 
         });
@@ -148,19 +161,28 @@ export class Seat extends HallObject {
         this.on('mouseout', () => {
 
             if (!!this.canvas) {
-                this.scaleToWidth(this.width);
-                this.scaleToHeight(this.height);
 
-                if (!!this.vipId) {
-                    this.canvas.getObjects()
-                        .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
-                        .forEach(obj => {
-                            obj.scaleToWidth(obj.width);
-                            obj.scaleToHeight(obj.height);
-                        });
+                if (!!this._isHovered) {
+                    this._isHovered = false;
+                    this.scaleToWidth(this.width);
+                    this.scaleToHeight(this.height);
+
+                    if (!!this.vipId) {
+                        this.canvas.getObjects()
+                            .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
+                            .forEach(obj => {
+                                obj.scaleToWidth(obj.width);
+                                obj.scaleToHeight(obj.height);
+                                if (obj instanceof Seat) {
+                                    obj._isHovered = false;
+                                }
+                            });
+                    }
+
+                    this.canvas.requestRenderAll();
                 }
 
-                this.canvas.requestRenderAll();
+                
             }
 
         });
