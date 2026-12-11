@@ -72,10 +72,6 @@ export default class RowLabel extends HallObject {
         this._staticObject = true;
     }
 
-    public initEvents(): void {
-        
-    }
-
     public setTheme(themeVisitor: HallObjectThemeVisitor): void {
         themeVisitor.applyThemeToRowLabel(this);
     }

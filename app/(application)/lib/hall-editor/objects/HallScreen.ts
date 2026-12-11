@@ -101,10 +101,6 @@ export class HallScreen extends HallObject {
         return "Экран";
     }
 
-    public initEvents(): void {
-
-    }
-
     public setTheme(themeVisitor: HallObjectThemeVisitor) {
         themeVisitor.applyThemeToHallScreen(this);
     }

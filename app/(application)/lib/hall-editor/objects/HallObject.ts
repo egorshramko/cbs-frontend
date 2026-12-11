@@ -22,8 +22,6 @@ export abstract class HallObject extends Group {
 
     public abstract getType(): string;
 
-    abstract initEvents(): void;
-
     abstract setTheme(themeVisitor: HallObjectThemeVisitor): void;
 
     isStaticObject(): boolean {

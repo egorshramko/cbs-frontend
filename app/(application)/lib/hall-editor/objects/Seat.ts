@@ -120,14 +120,6 @@ export class Seat extends HallObject {
         this._initReadModeEvents();
     }
 
-    public initEvents(): void {
-
-        if (!!this._readMode) {
-            this._initReadModeEvents();
-        }
-        
-    }
-
     public setTheme(themeVisitor: HallObjectThemeVisitor) {
         themeVisitor.applyThemeToSeat(this);
     }
