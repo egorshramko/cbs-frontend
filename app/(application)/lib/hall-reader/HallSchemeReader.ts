@@ -1,6 +1,6 @@
 import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
-import { ActiveSelection, Canvas, FabricObject, StaticCanvas } from "fabric";
+import { ActiveSelection, Canvas, FabricObject, StaticCanvas, TPointerEvent } from "fabric";
 import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
 
 type Dimensions = { width: number; height: number };
@@ -11,10 +11,12 @@ export default class HallSchemeReader extends AbstractHallCanvas {
     private _paddingY: number;
 
     private _backgroundCanvas: StaticCanvas;
+    private _animationCanvas: StaticCanvas;
 
     constructor(
         canvas?: HTMLCanvasElement,
         backgroundCanvas?: HTMLCanvasElement,
+        animationCanvas?: HTMLCanvasElement,
         options?: TCanvasOptions & { px?: number, py?: number }
     ) {
 
@@ -24,6 +26,7 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         this._paddingY = !!options?.py ? options.py : 0;
 
         this._backgroundCanvas = new StaticCanvas(backgroundCanvas);
+        this._animationCanvas = new Canvas(animationCanvas);
 
         super.requestRenderAll();
     }
@@ -48,6 +51,8 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
         //Перенос статичных элементов на фон для оптимизации перерисовки
         this._moveStaticElementsToBackground();
+
+        this._initEvents();
     }
 
     private _cropToContent() {
@@ -65,6 +70,7 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
             this.setDimensions(dimensions);
             this._backgroundCanvas.setDimensions(dimensions);
+            this._animationCanvas.setDimensions(dimensions);
         }
         this.discardActiveObject();
     }
@@ -127,6 +133,24 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         const staticObjects = this.getHallObjects().filter(obj => obj.isStaticObject());
         this.remove(...staticObjects);
         this._backgroundCanvas.add(...staticObjects);
+    }
+
+    private _initEvents() {
+        this.on('mouse:move', async event => {
+            const target = this.findTarget(event.e).target;
+            //console.log(target);
+            target?.set({
+                scaleX: 1.1,
+                scaleY: 1.1
+            });
+            target?.setCoords();
+            if (target !== undefined) {
+                this._animationCanvas.getObjects().forEach(obj => this._animationCanvas.remove(obj));
+                const cloned = await target.clone();
+                this._animationCanvas.add(cloned);
+            }
+            
+        });
     }
 
     public async dispose(): Promise<boolean> {

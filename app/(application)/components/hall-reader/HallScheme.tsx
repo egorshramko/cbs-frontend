@@ -25,7 +25,7 @@ export default function HallScheme({
   const animationCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    if (!canvasRef.current || !backgroundCanvasRef.current) {
+    if (!canvasRef.current || !backgroundCanvasRef.current || !animationCanvasRef.current) {
       return;
     }
 
@@ -34,8 +34,7 @@ export default function HallScheme({
     classRegistry.setClass(Seat);
     classRegistry.setClass(HallScreen);
 
-    const canvas = new HallSchemeReader(canvasRef.current, backgroundCanvasRef.current, {
-      backgroundColor: backgroundColor,
+    const canvas = new HallSchemeReader(canvasRef.current, backgroundCanvasRef.current, animationCanvasRef.current, {
       width: 800,
       height: 600,
       px: 40,
@@ -64,7 +63,8 @@ export default function HallScheme({
         zIndex: 1
       }} canvasRef={ canvasRef } />    
       <HallEditorArea sx={{
-        zIndex: 2
+        zIndex: 2,
+        pointerEvents: "none"
       }}  canvasRef={ animationCanvasRef } />
     </Box>
   )

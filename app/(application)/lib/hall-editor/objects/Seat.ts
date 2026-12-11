@@ -118,7 +118,7 @@ export class Seat extends HallObject {
         super.enableReadMode();
 
         this.hoverCursor = 'pointer';
-        this._initReadModeEvents();
+        //this._initReadModeEvents();
     }
 
     public setTheme(themeVisitor: HallObjectThemeVisitor) {
