@@ -22,6 +22,7 @@ export default function HallScheme({
   
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const backgroundCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const animationCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     if (!canvasRef.current || !backgroundCanvasRef.current) {
@@ -61,7 +62,10 @@ export default function HallScheme({
       canvasRef={ backgroundCanvasRef } />
       <HallEditorArea sx={{
         zIndex: 1
-      }} canvasRef={ canvasRef } />     
+      }} canvasRef={ canvasRef } />    
+      <HallEditorArea sx={{
+        zIndex: 2
+      }}  canvasRef={ animationCanvasRef } />
     </Box>
   )
 }
