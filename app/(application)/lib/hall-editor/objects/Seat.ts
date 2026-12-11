@@ -24,6 +24,9 @@ export class Seat extends HallObject {
 
     private _isHovered: boolean;
 
+    //VIP-места с одинаковым ID
+    private _vipSeats?: Seat[];
+
     constructor(pointOrObjects: Point | FabricObject[], options: SeatProps = {}) {
 
         const isDeserialization = Array.isArray(pointOrObjects);
@@ -63,6 +66,7 @@ export class Seat extends HallObject {
                 });
 
         this._isHovered = false;
+        
     }
 
     public setFill(fill: string) {
@@ -131,28 +135,25 @@ export class Seat extends HallObject {
     private _initReadModeEvents() {
         this.on('mouseover', () => {
 
-            if (!!this.canvas) {
+            //Кеширование смежных vip-мест
+            if (!!this.vipId && !this._vipSeats) {
+                this._vipSeats = this.canvas?.getObjects()
+                    .filter(obj => obj instanceof Seat && obj.vipId === this.vipId) as Seat[];
+            }
 
-                if (!this._isHovered) {
-                    this._isHovered = true;
-                    this.scaleToWidth(Math.round(this.width * 1.1));
-                    this.scaleToHeight(Math.round(this.height * 1.1));
+            if (!!this.canvas && !this._isHovered) {
 
-                    if (!!this.vipId) {
-                        this.canvas.getObjects()
-                            .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
-                            .forEach(obj => {
-                                obj.scaleToWidth(Math.round(obj.width * 1.1));
-                                obj.scaleToHeight(Math.round(obj.height * 1.1));
-                                if (obj instanceof Seat) {
-                                    obj._isHovered = true;
-                                }
-                                
-                            });
-                    }
-
-                    this.canvas.requestRenderAll();
+                if (!!this.vipId) {
+                    this._vipSeats
+                        ?.forEach(seat => {
+                            this._hoverOn(seat as Seat);
+                        });
                 }
+                else {
+                    this._hoverOn(this);
+                }
+
+                this.canvas.requestRenderAll();
                 
             }
 
@@ -160,33 +161,43 @@ export class Seat extends HallObject {
 
         this.on('mouseout', () => {
 
-            if (!!this.canvas) {
+            //Кеширование смежных vip-мест
+            if (!!this.vipId && !this._vipSeats) {
+                this._vipSeats = this.canvas?.getObjects()
+                    .filter(obj => obj instanceof Seat && obj.vipId === this.vipId) as Seat[];
+            }
 
-                if (!!this._isHovered) {
-                    this._isHovered = false;
-                    this.scaleToWidth(Math.round(this.width));
-                    this.scaleToHeight(Math.round(this.height));
+            if (!!this.canvas && !!this._isHovered) {
 
-                    if (!!this.vipId) {
-                        this.canvas.getObjects()
-                            .filter(obj => obj instanceof Seat && obj.vipId === this.vipId)
-                            .forEach(obj => {
-                                obj.scaleToWidth(Math.round(obj.width));
-                                obj.scaleToHeight(Math.round(obj.height));
-                                if (obj instanceof Seat) {
-                                    obj._isHovered = false;
-                                }
-                            });
-                    }
-
-                    this.canvas.requestRenderAll();
+                if (!!this.vipId) {
+                    this._vipSeats?.forEach(seat => this._hoverOff(seat));
+                }
+                else {
+                    this._hoverOff(this);
                 }
 
-                
+                this.canvas.requestRenderAll();
+
             }
 
         });
 
+    }
+
+    private _hoverOn(seat: Seat) {
+        seat._isHovered = true;
+        seat.set({
+            scaleX: 1.1,
+            scaleY: 1.1
+        });
+    }
+
+    private _hoverOff(seat: Seat) {
+        seat._isHovered = false;
+        seat.set({
+            scaleX: 1.0,
+            scaleY: 1.0
+        });
     }
 
 }
