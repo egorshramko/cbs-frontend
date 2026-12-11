@@ -56,8 +56,6 @@ export default class HallSchemeReader extends AbstractHallCanvas {
 
         const activeObject = this.getActiveObject();
 
-        
-
         if (!!activeObject) {
             const dimensions = this._calculateDimensions(
                 activeObject.width, 
