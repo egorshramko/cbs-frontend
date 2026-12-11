@@ -5,6 +5,7 @@ export abstract class HallObject extends Group {
 
     protected _readMode: boolean;
     protected _staticObject: boolean;
+    protected _readModeEventsInitialized: boolean;
 
     constructor(
         objects: FabricObject[],
@@ -18,6 +19,7 @@ export abstract class HallObject extends Group {
 
         this._staticObject = false;
         this._readMode = false;
+        this._readModeEventsInitialized = false;
     }
 
     public abstract getType(): string;

@@ -66,6 +66,7 @@ export class Seat extends HallObject {
                 });
 
         this._isHovered = false;
+        this.objectCaching = false;
         
     }
 
@@ -125,6 +126,9 @@ export class Seat extends HallObject {
     }
 
     private _initReadModeEvents() {
+
+        if (this._readModeEventsInitialized) return;
+
         this.on('mouseover', () => {
 
             //Кеширование смежных vip-мест
@@ -174,22 +178,32 @@ export class Seat extends HallObject {
 
         });
 
+        this._readModeEventsInitialized = true;
+
     }
 
     private _hoverOn(seat: Seat) {
+
+        if (seat._isHovered) return;
+
         seat._isHovered = true;
         seat.set({
             scaleX: 1.1,
             scaleY: 1.1
         });
+        seat.setCoords();
     }
 
     private _hoverOff(seat: Seat) {
+
+        if (!seat._isHovered) return;
+
         seat._isHovered = false;
         seat.set({
             scaleX: 1.0,
             scaleY: 1.0
         });
+        seat.setCoords();
     }
 
 }
