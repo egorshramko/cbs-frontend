@@ -72,7 +72,7 @@ export default function HallEditorMain() {
 
     setElementsLibraryController(new ElementsLibraryController(library));
     setObjectPropsController(new ObjectPropertiesController(canvas, reactEventHandler));
-    setJsonController(new JsonController(canvas, new UserWindowFileLoader()));
+    setJsonController(new JsonController(new UserWindowFileLoader(), canvas, canvas));
 
     return () => {
       canvas.dispose();

@@ -11,6 +11,7 @@ import { classRegistry } from "fabric";
 import RowLabel from "../../lib/hall-editor/objects/RowLabel";
 import { Seat } from "../../lib/hall-editor/objects/Seat";
 import { HallScreen } from "../../lib/hall-editor/objects/HallScreen";
+import AbsoluteCanvas from "./AbsoluteCanvas";
 
 export default function HallScheme({
   backgroundColor,
@@ -41,7 +42,7 @@ export default function HallScheme({
       py: 40
     });
 
-    const jsonController = new JsonController(canvas, new UrlFileLoader(hallSchemeUrl));
+    const jsonController = new JsonController(new UrlFileLoader(hallSchemeUrl), canvas);
     jsonController.handleEvent(EditorEvent.IMPORT_JSON);
 
     return () => {
@@ -55,14 +56,14 @@ export default function HallScheme({
       display: "flex",
       justifyContent: "center"
     }}>
-      <HallEditorArea sx={{
+      <AbsoluteCanvas sx={{
         zIndex: 0
       }} 
       canvasRef={ backgroundCanvasRef } />
-      <HallEditorArea sx={{
+      <AbsoluteCanvas sx={{
         zIndex: 1
       }} canvasRef={ canvasRef } />    
-      <HallEditorArea sx={{
+      <AbsoluteCanvas sx={{
         zIndex: 2,
         pointerEvents: "none"
       }}  canvasRef={ animationCanvasRef } />

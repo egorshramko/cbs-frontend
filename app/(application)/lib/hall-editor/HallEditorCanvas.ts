@@ -4,6 +4,7 @@ import { IEditorController } from "./controller/IEditorController";
 import { EditorEvent } from "./events/EditorEvent";
 import { HallObject } from "./objects/HallObject";
 import AbstractHallCanvas from "./AbstractHallCanvas";
+import HallSchemeExporter from "../hall-scheme-common/HallSchemeExporter";
 
 export type TCanvasOptions = TOptions<CanvasOptions>;
 export type SelectionCreatedEvent = CanvasEvents['selection:created'];
@@ -11,7 +12,7 @@ export type ObjectMovingEvent = CanvasEvents['object:moving'];
 export type ObjectScalingEvent = CanvasEvents['object:scaling'];
 export type SelectionUpdatedEvent = CanvasEvents['selection:updated'];
 
-export class HallEditorCanvas extends AbstractHallCanvas {
+export class HallEditorCanvas extends AbstractHallCanvas implements HallSchemeExporter {
     
     private _controller?: IEditorController;
     private _hadSelectionBeforeClick: boolean;
@@ -191,6 +192,11 @@ export class HallEditorCanvas extends AbstractHallCanvas {
         await this.loadFromJSON(json);
         this.getObjects().forEach(obj => obj.setCoords());
         this.requestRenderAll();
+    }
+
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
+    public exportToJson(): any {
+        return this.toJSON();
     }
 
 }
