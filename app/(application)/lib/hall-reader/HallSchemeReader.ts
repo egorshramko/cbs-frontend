@@ -2,10 +2,11 @@ import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHall
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
 import { ActiveSelection, Canvas, FabricObject, StaticCanvas, TPointerEvent } from "fabric";
 import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
+import HallSchemeLoader from "../hall-scheme-common/HallSchemeLoader";
 
 type Dimensions = { width: number; height: number };
 
-export default class HallSchemeReader extends AbstractHallCanvas {
+export default class HallSchemeReader extends AbstractHallCanvas implements HallSchemeLoader {
 
     private _paddingX: number;
     private _paddingY: number;
@@ -31,7 +32,8 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         super.requestRenderAll();
     }
 
-    override async loadSchemeFromJson(json: string): Promise<void> {
+    /** @override */
+    async loadSchemeFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
         this._prepareForWorking();
         this.requestRenderAll();
