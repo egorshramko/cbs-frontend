@@ -187,7 +187,7 @@ export class HallEditorCanvas extends AbstractHallCanvas {
         this.requestRenderAll();
     }
 
-    public async loadCanvasFromJson(json: string): Promise<void> {
+    public override async loadSchemeFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
         this.getObjects().forEach(obj => obj.setCoords());
         this.requestRenderAll();

@@ -31,7 +31,7 @@ export default class HallSchemeReader extends AbstractHallCanvas {
         super.requestRenderAll();
     }
 
-    async loadCanvasFromJson(json: string): Promise<void> {
+    override async loadSchemeFromJson(json: string): Promise<void> {
         await this.loadFromJSON(json);
         this._prepareForWorking();
         this.requestRenderAll();
