@@ -1,4 +1,4 @@
-import { FabricObject, Group, GroupProps } from "fabric";
+import { FabricObject, Group, GroupProps, StaticCanvas } from "fabric";
 import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
 export abstract class HallObject extends Group {
@@ -33,6 +33,10 @@ export abstract class HallObject extends Group {
     enableReadMode(): void {
         this.selectable = false;
         this._readMode = true;
+    }
+
+    getConnectedObjects(canvas: StaticCanvas): HallObject[] {
+        return [this];
     }
 
 }

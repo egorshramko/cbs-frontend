@@ -34,6 +34,9 @@ export default class ReaderInteractiveCanvas extends AbstractHallCanvas {
         if (target instanceof HallObject) {
             this._mediator?.notify(this, CanvasNotification.MOUSE_MOVE, target);
         }
+        else {
+            this._mediator?.notify(this, CanvasNotification.MOUSE_MOVE);
+        }
     }
 
 }

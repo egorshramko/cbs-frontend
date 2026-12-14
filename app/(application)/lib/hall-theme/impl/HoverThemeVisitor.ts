@@ -10,6 +10,7 @@ export default class HoverThemeVisitor implements HallObjectThemeVisitor {
             scaleX: 1.1,
             scaleY: 1.1
         });
+        seat.setCoords();
     }
 
     applyThemeToHallScreen(hallScreen: HallScreen): void {

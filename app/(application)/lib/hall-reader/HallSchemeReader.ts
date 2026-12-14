@@ -41,6 +41,8 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
     private _theme: HallObjectThemeVisitor;
     private _hoverTheme: HallObjectThemeVisitor;
 
+    private _lastHoverTarget?: HallObject;
+
     constructor(
         props: HallSchemeReaderProps = {}
     ) {
@@ -64,7 +66,8 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
                 ...props.options,
                 backgroundColor: "",
                 renderOnAddRemove: false
-            });
+            },
+            this);
 
         this._animationCanvas = new ReaderAnimationCanvas(
             props.animationCanvas,
@@ -91,6 +94,7 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
         notification: CanvasNotification, 
         target?: HallObject
     ) {
+
         if (canvas === this._interactiveCanvas) {
 
             if (notification === CanvasNotification.MOUSE_MOVE) {
@@ -106,7 +110,7 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
     }
 
     private _showObjects(objects: HallObject[]) {
-        this._applyTheme(objects);
+        this._applyTheme(objects, this._theme);
         const group = this._combineObjectsToGroup(objects);
         const canvasDimensions = this._calculateCanvasDimensions(group);
         const objectsReadyToShow = this._getObjectsReadyToShow(group, canvasDimensions);
@@ -114,8 +118,8 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
         this._renderScheme();
     }
 
-    private _applyTheme(objects: HallObject[]) {
-        objects.forEach(obj => obj.setTheme(this._theme));
+    private _applyTheme(objects: HallObject[], theme: HallObjectThemeVisitor) {
+        objects.forEach(obj => obj.setTheme(theme));
     }
 
     private _calculateCanvasDimensions(allObjectsGroup: Group): Dimensions {
@@ -172,9 +176,9 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
     }
 
     private _setCanvasDimensions(dimensions: Dimensions) {
-        this._backgroundCanvas.set(dimensions);
-        this._interactiveCanvas.set(dimensions);
-        this._animationCanvas.set(dimensions);
+        this._backgroundCanvas.setDimensions(dimensions);
+        this._interactiveCanvas.setDimensions(dimensions);
+        this._animationCanvas.setDimensions(dimensions);
     }
 
     private _renderScheme() {
@@ -183,8 +187,26 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
         this._animationCanvas.requestRenderAll();
     }
 
-    private _handleMouseMove(notification: CanvasNotification, target?: HallObject) {
-        
+    private async _handleMouseMove(notification: CanvasNotification, target?: HallObject) {
+        if (target !== this._lastHoverTarget) {
+            this._lastHoverTarget = target;
+
+            //Очистка холста анимации
+            this._animationCanvas.remove(...this._animationCanvas.getObjects());
+
+            //Получение объектов для выделения 
+            const objectsToHover = target?.getConnectedObjects(this._interactiveCanvas);
+
+            if (!objectsToHover || objectsToHover.length === 0) return;
+
+            //Копирование объектов и установка темы наведенного элемента
+            const objectsCopy = await Promise.all(objectsToHover.map(obj => obj.clone()));
+            this._applyTheme(objectsCopy, this._hoverTheme);
+
+            this._animationCanvas.add(...objectsCopy);
+
+        }
+        this._animationCanvas.requestRenderAll();
     }
 
     public async dispose(): Promise<boolean> {
