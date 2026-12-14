@@ -1,8 +1,8 @@
 import { Canvas } from "fabric";
 import { HallObject } from "./objects/HallObject";
-import HallSchemeLoader from "../hall-scheme-common/HallSchemeLoader";
+import { IHallCanvas } from "../hall-scheme-common/canvas/IHallCanvas";
 
-export default abstract class AbstractHallCanvas extends Canvas {
+export default abstract class AbstractHallCanvas extends Canvas implements IHallCanvas {
 
     getHallObjects(): HallObject[] { 
         return this.getObjects()

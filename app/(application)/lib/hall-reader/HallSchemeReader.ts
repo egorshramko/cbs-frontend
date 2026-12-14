@@ -1,163 +1,185 @@
-import AbstractHallCanvas from "@/app/(application)/lib/hall-editor/AbstractHallCanvas";
 import { TCanvasOptions } from "@/app/(application)/lib/hall-editor/HallEditorCanvas";
-import { ActiveSelection, Canvas, FabricObject, StaticCanvas, TPointerEvent } from "fabric";
+import { ActiveSelection, Canvas, FabricObject, Group, StaticCanvas, util } from "fabric";
 import ReaderThemeVisitor from "../hall-theme/impl/ReaderThemeVisitor";
 import HallSchemeLoader from "../hall-scheme-common/HallSchemeLoader";
+import AbstractHallCanvas from "../hall-editor/AbstractHallCanvas";
+import ReaderInteractiveCanvas from "./canvas/ReaderInteractiveCanvas";
+import AbstractStaticHallCanvas from "../hall-scheme-common/canvas/AbstractStaticHallCanvas";
+import ReaderBackgroundCanvas from "./canvas/ReaderBackgroundCanvas";
+import ReaderAnimationCanvas from "./canvas/ReaderAnimationCanvas";
+import CanvasMediator from "./notification/CanvasMediator";
+import { CanvasNotification } from "./notification/CanvasNotification";
+import { HallObject } from "../hall-editor/objects/HallObject";
+import HallObjectThemeVisitor from "../hall-theme/HallObjectThemeVisitor";
+
 
 type Dimensions = { width: number; height: number };
 
-export default class HallSchemeReader extends AbstractHallCanvas implements HallSchemeLoader {
+interface PaddingProps {
+    px?: number;
+    py?: number;
+}
+
+interface HallSchemeReaderProps {
+    backgroundCanvas?: HTMLCanvasElement;
+    interactiveCanvas?: HTMLCanvasElement;
+    animationCanvas?: HTMLCanvasElement;
+    options?: TCanvasOptions & PaddingProps;
+}
+
+
+export default class HallSchemeReader implements HallSchemeLoader, CanvasMediator {
 
     private _paddingX: number;
     private _paddingY: number;
 
-    private _backgroundCanvas: StaticCanvas;
-    private _animationCanvas: StaticCanvas;
+    private _backgroundCanvas: AbstractStaticHallCanvas;
+    private _interactiveCanvas: AbstractHallCanvas;
+    private _animationCanvas: AbstractStaticHallCanvas;
+
+    private _theme: HallObjectThemeVisitor;
 
     constructor(
-        canvas?: HTMLCanvasElement,
-        backgroundCanvas?: HTMLCanvasElement,
-        animationCanvas?: HTMLCanvasElement,
-        options?: TCanvasOptions & { px?: number, py?: number }
+        props: HallSchemeReaderProps = {}
     ) {
 
-        super(canvas, options);
+        //Инициализация отступов
+        this._paddingX = !!props.options?.px ? props.options.px : 0;
+        this._paddingY = !!props.options?.py ? props.options.py : 0;
 
-        this._paddingX = !!options?.px ? options.px : 0;
-        this._paddingY = !!options?.py ? options.py : 0;
+        //Создание объектов холстов
+        this._backgroundCanvas = new ReaderBackgroundCanvas(
+            props.backgroundCanvas, 
+            {
+                ...props.options,
+                backgroundColor: "",
+                renderOnAddRemove: false
+            });
 
-        this._backgroundCanvas = new StaticCanvas(backgroundCanvas);
-        this._animationCanvas = new Canvas(animationCanvas);
+        this._interactiveCanvas = new ReaderInteractiveCanvas(
+            props.interactiveCanvas,
+            {
+                ...props.options,
+                backgroundColor: "",
+                renderOnAddRemove: false
+            });
 
-        super.requestRenderAll();
+        this._animationCanvas = new ReaderAnimationCanvas(
+            props.animationCanvas,
+            {
+                ...props.options,
+                backgroundColor: "",
+                renderOnAddRemove: false
+            });
+
+
+        this._theme = new ReaderThemeVisitor();
     }
 
     /** @override */
     async loadSchemeFromJson(json: string): Promise<void> {
-        await this.loadFromJSON(json);
-        this._prepareForWorking();
-        this.requestRenderAll();
+        const objects = await this._getHallObjectsFromJson(json);
+        this._showObjects(objects);
     }
 
-    // Метод подготовки canvas к работе
-    private _prepareForWorking() {
+    /** @override */
+    notify(canvas: AbstractHallCanvas, notification: CanvasNotification) {
 
-        //Обрезка холста до необходимых размеров
-        this._cropToContent();
-
-        //Включения режима чтения (запрет на редактирование схемы)
-        this._enableReadMode();
-
-        //Установка темы для зала
-        this._applyTheme();
-
-        //Перенос статичных элементов на фон для оптимизации перерисовки
-        this._moveStaticElementsToBackground();
-
-        this._initEvents();
     }
 
-    private _cropToContent() {
-        this._selectAllObjects();
-        this._moveActiveObjectToTopLeftCorner();
-
-        const activeObject = this.getActiveObject();
-
-        if (!!activeObject) {
-            const dimensions = this._calculateDimensions(
-                activeObject.width, 
-                activeObject.height, 
-                this._paddingX, 
-                this._paddingY);
-
-            this.setDimensions(dimensions);
-            this._backgroundCanvas.setDimensions(dimensions);
-            this._animationCanvas.setDimensions(dimensions);
-        }
-        this.discardActiveObject();
+    private async _getHallObjectsFromJson(json: string): Promise<HallObject[]> {
+        const scheme = JSON.parse(json);
+        return util.enlivenObjects(scheme.objects);
     }
 
-    private _calculateDimensions(
-        width: number, 
-        height: number, 
-        px: number, 
-        py: number): Partial<Dimensions> 
-    {
+    private _showObjects(objects: HallObject[]) {
+        this._applyTheme(objects);
+        const group = this._combineObjectsToGroup(objects);
+        const canvasDimensions = this._calculateCanvasDimensions(group);
+        const objectsReadyToShow = this._getObjectsReadyToShow(group, canvasDimensions);
+        this._packCanvas(objectsReadyToShow, canvasDimensions);
+        this._renderScheme();
+    }
+
+    private _applyTheme(objects: HallObject[]) {
+        objects.forEach(obj => obj.setTheme(this._theme));
+    }
+
+    private _calculateCanvasDimensions(allObjectsGroup: Group): Dimensions {
         return {
-            width: width + 2 * px,
-            height: height + 2 * py
+            width: Math.round(allObjectsGroup.width + 2 * this._paddingX),
+            height: Math.round(allObjectsGroup.height + 2 * this._paddingY)
         }
     }
 
-    private _selectAllObjects() {
-        const allObjectsSelection = new ActiveSelection(this.getObjects());
-        this.setActiveObject(allObjectsSelection);
+    private _combineObjectsToGroup(objects: HallObject[]): Group {
+        return new Group(objects);
     }
 
-    private _moveActiveObjectToTopLeftCorner() {
-        const activeObject = this.getActiveObject();
-        if (!!activeObject) {
-            this._alignLeft(activeObject);
-            this._alignTop(activeObject);
-        }
-        
-    }
+    private _getObjectsReadyToShow(allObjectsGroup: Group, canvasDimensions: Dimensions): HallObject[] {
+        this._centerGroup(allObjectsGroup, canvasDimensions);
+        const hallObjects = allObjectsGroup.getObjects()
+            .filter(obj => obj instanceof HallObject) as HallObject[];
 
-    private _alignLeft(object: FabricObject) {
-        const width = object.getScaledWidth();
-        object.set({
-            left: width / 2 + this._paddingX
-        });
-        object.setCoords();
-    }
+        return hallObjects.map(obj => {
+            const objMatrix = obj.calcTransformMatrix();
+            const objOptions = util.qrDecompose(objMatrix);
 
-    private _alignTop(object: FabricObject) {
-        const height = object.getScaledHeight();
-        object.set({
-            top: height / 2 + this._paddingY
-        });
-        object.setCoords();
-    }
-
-    private _enableReadMode() {
-        this.selection = false;
-        this.getHallObjects().forEach(obj => obj.enableReadMode());
-    }
-
-    private _applyTheme() {
-        this.backgroundColor = "";
-        this._backgroundCanvas.backgroundColor = "#ffffff";
-        const theme = new ReaderThemeVisitor();
-        this.getHallObjects().forEach(obj => obj.setTheme(theme));
-    }
-
-    private _moveStaticElementsToBackground() {
-        const staticObjects = this.getHallObjects().filter(obj => obj.isStaticObject());
-        this.remove(...staticObjects);
-        this._backgroundCanvas.add(...staticObjects);
-    }
-
-    private _initEvents() {
-        this.on('mouse:move', async event => {
-            const target = this.findTarget(event.e).target;
-            //console.log(target);
-            target?.set({
-                scaleX: 1.1,
-                scaleY: 1.1
+            allObjectsGroup.remove(obj);
+            obj.set({
+                ...objOptions,
+                originX: 'center',
+                originY: 'center'
             });
-            target?.setCoords();
-            if (target !== undefined) {
-                this._animationCanvas.getObjects().forEach(obj => this._animationCanvas.remove(obj));
-                const cloned = await target.clone();
-                this._animationCanvas.add(cloned);
-            }
-            
+            obj.setCoords();
+
+            return obj
         });
+    }
+
+    private _centerGroup(group: Group, canvasDimensions: Dimensions) {
+        group.set({
+            left: canvasDimensions.width / 2,
+            top: canvasDimensions.height / 2
+        });
+        group.setCoords();
+    } 
+
+    private _packCanvas(objects: HallObject[], canvasDimensions: Dimensions) {
+        this._setCanvasDimensions(canvasDimensions);
+        objects.forEach(obj => {
+            obj.enableReadMode();
+            if (obj.isStaticObject()) {
+                this._backgroundCanvas.add(obj);
+            }
+            else {
+                this._interactiveCanvas.add(obj);
+            }
+        });
+    }
+
+    private _setCanvasDimensions(dimensions: Dimensions) {
+        this._backgroundCanvas.set(dimensions);
+        this._interactiveCanvas.set(dimensions);
+        this._animationCanvas.set(dimensions);
+    }
+
+    private _renderScheme() {
+        this._backgroundCanvas.requestRenderAll();
+        this._interactiveCanvas.requestRenderAll();
+        this._animationCanvas.requestRenderAll();
     }
 
     public async dispose(): Promise<boolean> {
-        await this._backgroundCanvas.dispose();
-        return super.dispose();
+        const disposeResults = await Promise.all([
+            this._backgroundCanvas.dispose(),
+            this._interactiveCanvas.dispose(),
+            this._animationCanvas.dispose()
+        ]);
+
+        return new Promise((resolve) => {
+            resolve(disposeResults.every(res => res));
+        });
     }
 
 }

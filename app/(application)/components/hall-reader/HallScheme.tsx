@@ -35,11 +35,16 @@ export default function HallScheme({
     classRegistry.setClass(Seat);
     classRegistry.setClass(HallScreen);
 
-    const canvas = new HallSchemeReader(canvasRef.current, backgroundCanvasRef.current, animationCanvasRef.current, {
-      width: 800,
-      height: 600,
-      px: 40,
-      py: 40
+    const canvas = new HallSchemeReader({
+      backgroundCanvas: backgroundCanvasRef.current,
+      interactiveCanvas: canvasRef.current,
+      animationCanvas: animationCanvasRef.current,
+      options: {
+        width: 800,
+        height: 600,
+        px: 40,
+        py: 40
+      }
     });
 
     const jsonController = new JsonController(new UrlFileLoader(hallSchemeUrl), canvas);
