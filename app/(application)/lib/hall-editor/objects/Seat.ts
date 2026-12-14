@@ -22,11 +22,6 @@ export class Seat extends HallObject {
     declare vipId?: string;
     declare vipPlaceExtension?: string;
 
-    private _isHovered: boolean;
-
-    //VIP-места с одинаковым ID
-    private _vipSeats?: Seat[];
-
     constructor(pointOrObjects: Point | FabricObject[], options: SeatProps = {}) {
 
         const isDeserialization = Array.isArray(pointOrObjects);
@@ -64,9 +59,6 @@ export class Seat extends HallObject {
                     hasControls: false,
                     padding: 3
                 });
-
-        this._isHovered = false;
-        this.objectCaching = false;
         
     }
 
@@ -118,7 +110,6 @@ export class Seat extends HallObject {
         super.enableReadMode();
 
         this.hoverCursor = 'pointer';
-        //this._initReadModeEvents();
     }
 
     public setTheme(themeVisitor: HallObjectThemeVisitor) {
@@ -134,87 +125,6 @@ export class Seat extends HallObject {
                 .filter(obj => 
                     obj instanceof Seat && obj.vipId === this.vipId) as HallObject[];
         }
-    }
-
-    private _initReadModeEvents() {
-
-        if (this._readModeEventsInitialized) return;
-
-        this.on('mouseover', () => {
-
-            //Кеширование смежных vip-мест
-            if (!!this.vipId && !this._vipSeats) {
-                this._vipSeats = this.canvas?.getObjects()
-                    .filter(obj => obj instanceof Seat && obj.vipId === this.vipId) as Seat[];
-            }
-
-            if (!!this.canvas && !this._isHovered) {
-
-                if (!!this.vipId) {
-                    this._vipSeats
-                        ?.forEach(seat => {
-                            this._hoverOn(seat as Seat);
-                        });
-                }
-                else {
-                    this._hoverOn(this);
-                }
-
-                this.canvas.requestRenderAll();
-                
-            }
-
-        });
-
-        this.on('mouseout', () => {
-
-            //Кеширование смежных vip-мест
-            if (!!this.vipId && !this._vipSeats) {
-                this._vipSeats = this.canvas?.getObjects()
-                    .filter(obj => obj instanceof Seat && obj.vipId === this.vipId) as Seat[];
-            }
-
-            if (!!this.canvas && !!this._isHovered) {
-
-                if (!!this.vipId) {
-                    this._vipSeats?.forEach(seat => this._hoverOff(seat));
-                }
-                else {
-                    this._hoverOff(this);
-                }
-
-                this.canvas.requestRenderAll();
-
-            }
-
-        });
-
-        this._readModeEventsInitialized = true;
-
-    }
-
-    private _hoverOn(seat: Seat) {
-
-        if (seat._isHovered) return;
-
-        seat._isHovered = true;
-        seat.set({
-            scaleX: 1.1,
-            scaleY: 1.1
-        });
-        seat.setCoords();
-    }
-
-    private _hoverOff(seat: Seat) {
-
-        if (!seat._isHovered) return;
-
-        seat._isHovered = false;
-        seat.set({
-            scaleX: 1.0,
-            scaleY: 1.0
-        });
-        seat.setCoords();
     }
 
 }
