@@ -6,6 +6,7 @@ import HallObjectThemeVisitor from "../HallObjectThemeVisitor";
 export default class HoverThemeVisitor implements HallObjectThemeVisitor {
 
     applyThemeToSeat(seat: Seat): void {
+        seat.setStroke("#6D28D9");
         seat.set({
             scaleX: 1.1,
             scaleY: 1.1

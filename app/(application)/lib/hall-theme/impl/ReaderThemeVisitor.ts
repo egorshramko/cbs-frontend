@@ -6,14 +6,14 @@ import HallObjectThemeVisitor from "../HallObjectThemeVisitor";
 export default class ReaderThemeVisitor implements HallObjectThemeVisitor {
     
     applyThemeToSeat(seat: Seat): void {
-        seat.setFill("#d6d6d6");
-        seat.setStroke("#d6d6d6");
+        seat.setFill("#ffffff");
+        seat.setStroke("#979797");
         seat.scaleX = 1;
         seat.scaleY = 1;
     }
 
     applyThemeToHallScreen(hallScreen: HallScreen): void {
-        hallScreen.setColor("#c5c5c5");
+        hallScreen.setColor("#979797");
     }
 
     applyThemeToRowLabel(rowLabel: RowLabel): void {
