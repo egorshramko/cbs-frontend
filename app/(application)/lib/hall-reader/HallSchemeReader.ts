@@ -11,6 +11,7 @@ import CanvasMediator from "./notification/CanvasMediator";
 import { CanvasNotification } from "./notification/CanvasNotification";
 import { HallObject } from "../hall-editor/objects/HallObject";
 import HallObjectThemeVisitor from "../hall-theme/HallObjectThemeVisitor";
+import HoverThemeVisitor from "../hall-theme/impl/HoverThemeVisitor";
 
 
 type Dimensions = { width: number; height: number };
@@ -38,6 +39,7 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
     private _animationCanvas: AbstractStaticHallCanvas;
 
     private _theme: HallObjectThemeVisitor;
+    private _hoverTheme: HallObjectThemeVisitor;
 
     constructor(
         props: HallSchemeReaderProps = {}
@@ -74,6 +76,7 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
 
 
         this._theme = new ReaderThemeVisitor();
+        this._hoverTheme = new HoverThemeVisitor();
     }
 
     /** @override */
