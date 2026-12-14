@@ -83,8 +83,18 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
     }
 
     /** @override */
-    notify(canvas: AbstractHallCanvas, notification: CanvasNotification) {
+    notify(
+        canvas: AbstractHallCanvas, 
+        notification: CanvasNotification, 
+        target?: HallObject
+    ) {
+        if (canvas === this._interactiveCanvas) {
 
+            if (notification === CanvasNotification.MOUSE_MOVE) {
+                this._handleMouseMove(notification, target);
+            }
+
+        }
     }
 
     private async _getHallObjectsFromJson(json: string): Promise<HallObject[]> {
@@ -168,6 +178,10 @@ export default class HallSchemeReader implements HallSchemeLoader, CanvasMediato
         this._backgroundCanvas.requestRenderAll();
         this._interactiveCanvas.requestRenderAll();
         this._animationCanvas.requestRenderAll();
+    }
+
+    private _handleMouseMove(notification: CanvasNotification, target?: HallObject) {
+        
     }
 
     public async dispose(): Promise<boolean> {
