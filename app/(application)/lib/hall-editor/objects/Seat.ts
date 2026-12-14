@@ -1,4 +1,4 @@
-import { classRegistry, FabricObject, GroupProps, Point, Rect } from "fabric";
+import { classRegistry, FabricObject, GroupProps, Point, Rect, StaticCanvas } from "fabric";
 import { HallObject } from "./HallObject";
 import HallObjectThemeVisitor from "../../hall-theme/HallObjectThemeVisitor";
 
@@ -123,6 +123,17 @@ export class Seat extends HallObject {
 
     public setTheme(themeVisitor: HallObjectThemeVisitor) {
         themeVisitor.applyThemeToSeat(this);
+    }
+
+    getConnectedObjects(canvas: StaticCanvas): HallObject[] {
+        if (!this.vipId) {
+            return super.getConnectedObjects(canvas);
+        }
+        else {
+            return canvas.getObjects('Seat')
+                .filter(obj => 
+                    obj instanceof Seat && obj.vipId === this.vipId) as HallObject[];
+        }
     }
 
     private _initReadModeEvents() {
